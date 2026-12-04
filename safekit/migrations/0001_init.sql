@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS links (
+  id TEXT PRIMARY KEY,
+  ct TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  max_views INTEGER NOT NULL DEFAULT 1,
+  views INTEGER NOT NULL DEFAULT 0,
+  last_view_at INTEGER,
+  delete_hash TEXT NOT NULL,
+  pw INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_links_exp ON links(expires_at);
+ 
+CREATE TABLE IF NOT EXISTS scam_cache (
+  hash TEXT PRIMARY KEY,
+  result TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  hits INTEGER NOT NULL DEFAULT 1
+);
+ 
+CREATE TABLE IF NOT EXISTS rate (
+  k TEXT PRIMARY KEY,
+  n INTEGER NOT NULL,
+  day TEXT NOT NULL
+);
+ 
+CREATE TABLE IF NOT EXISTS counters (
+  name TEXT NOT NULL,
+  day TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (name, day)
+);
