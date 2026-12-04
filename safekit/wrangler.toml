@@ -2,9 +2,6 @@ name = "safekit"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
-[assets]
-directory = "./public"
-
 [[d1_databases]]
 binding = "DB"
 database_name = "safekit-db"
@@ -21,9 +18,10 @@ crons = ["0 * * * *"]
 AI_ENABLED = "true"
 UPLOADS_ENABLED = "true"
 AI_DAILY_CALL_CAP = "150"
-LINKS_PER_VISITOR_PER_DAY = "3"
+LINKS_PER_VISITOR_PER_DAY = "50"
 MAX_CIPHERTEXT_CHARS = "1400000"
-TURNSTILE_SITE_KEY = "0x4AAAAAAAgd4dhW34_DKi9uN"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGd4dhW34_DKm9uN"
+
 [assets]
 directory = "./public"
 binding = "ASSETS"

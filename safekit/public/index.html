@@ -3,10 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Build Boot Check</title>
+  <title>Home</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
-  <h1>Local Worker + Static Assets Running</h1>
-  <p>Proceed to Phase 2.</p>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <section class="card stack">
+      <h1 style="margin:0;font-size:1.65rem;line-height:1.25;">Share your ID safely. Spot scams in seconds.</h1>
+      <p class="muted" data-app-tagline style="margin:0;"></p>
+      <div class="row">
+        <a class="btn" href="/shield.html">Protect my ID</a>
+        <a class="btn btn-secondary" href="/scam.html">Check a message</a>
+      </div>
+      <div class="notice">
+        <strong>Privacy guarantee:</strong> Your ID images are redacted, watermarked, and encrypted inside your browser before anything is uploaded.
+      </div>
+    </section>
+ 
+    <section class="card stack">
+      <h2 style="margin:0;font-size:1.15rem;">1. ID Shield + Expiring Links</h2>
+      <p class="muted" style="margin:0;">Cover sensitive digits with solid black boxes, stamp a purpose watermark, strip hidden GPS/EXIF metadata, and optionally create a self-destructing encrypted link.</p>
+      <div><a href="/shield.html">Open ID Shield &rarr;</a></div>
+    </section>
+ 
+    <section class="card stack">
+      <h2 style="margin:0;font-size:1.15rem;">2. Scam, Link &amp; Fake-Offer Guard</h2>
+      <p class="muted" style="margin:0;">Paste a suspicious WhatsApp, SMS, or job-offer message to get a 0–100 risk score, expanded short links, plain-language reasons, and a shareable warning card.</p>
+      <div><a href="/scam.html">Open Scam Guard &rarr;</a></div>
+    </section>
+ 
+    <section class="card stack">
+      <h2 style="margin:0;font-size:1.15rem;">3. Digital Hygiene</h2>
+      <p class="muted" style="margin:0;">Generate strong passphrases, check passwords against breaches via k-anonymity, and run a 2-minute UPI, WhatsApp, and SIM safety checklist.</p>
+      <div><a href="/hygiene.html">Open Hygiene Tools &rarr;</a></div>
+    </section>
+ 
+    <section class="card stack">
+      <h2 style="margin:0;font-size:1.1rem;">Don't trust us — test us in Airplane Mode</h2>
+      <p class="muted" style="margin:0;">Open ID Shield, turn off your internet, pick an image, mask digits, and export. It works offline because nothing needs a server. <a href="/how-it-works.html">See how it works</a>.</p>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/home.js"></script>
 </body>
 </html>
+

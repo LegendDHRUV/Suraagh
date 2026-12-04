@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ID Shield</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <section class="card stack">
+      <h1 style="margin:0;font-size:1.4rem;">ID Shield — Mask &amp; Watermark</h1>
+      <div class="notice">
+        <strong>Local processing:</strong> This image stays inside your browser. Exporting removes hidden EXIF/GPS camera metadata automatically.
+      </div>
+ 
+      <div>
+        <label for="file-input">1. Select ID Photo (JPG, PNG, WEBP — Max 15 MB)</label>
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+        <p id="file-error" class="muted" style="color:var(--bad);margin:6px 0 0;"></p>
+      </div>
+ 
+      <div id="editor-area" class="stack hidden">
+        <div class="row">
+          <button id="btn-undo" type="button" class="btn btn-secondary">Undo</button>
+          <button id="btn-redo" type="button" class="btn btn-secondary">Redo</button>
+          <button id="btn-clear" type="button" class="btn btn-secondary">Clear Boxes</button>
+          <button id="btn-tip" type="button" class="btn btn-secondary">Masking Tip</button>
+        </div>
+        <p id="mask-tip" class="notice hidden" style="margin:0;">
+          Tip: Drag across the first 8 digits of an ID or QR code with your finger or mouse to cover them with a solid black box. Keep only the last 4 digits visible if needed.
+        </p>
+ 
+        <div class="canvas-box">
+          <canvas id="id-canvas" aria-label="ID redaction canvas"></canvas>
+        </div>
+        <p id="box-status" class="muted" style="margin:0;">Drag on the image to draw solid black redaction boxes.</p>
+ 
+        <div class="card stack" style="margin:0;box-shadow:none;">
+          <h2 style="margin:0;font-size:1.05rem;">2. Purpose Watermark</h2>
+          <div>
+            <label for="wm-preset">Preset Purpose</label>
+            <select id="wm-preset">
+              <option value="For PG verification only">For PG verification only</option>
+              <option value="For job / internship verification only">For job / internship verification only</option>
+              <option value="For bank KYC only">For bank KYC only</option>
+              <option value="For hotel check-in only">For hotel check-in only</option>
+              <option value="custom">Custom text...</option>
+            </select>
+          </div>
+          <div id="wm-custom-wrap" class="hidden">
+            <label for="wm-custom">Custom Watermark Text</label>
+            <input id="wm-custom" type="text" maxlength="60" placeholder="e.g. For XYZ Hostel only">
+          </div>
+          <div>
+            <label for="wm-date">Date Tag</label>
+            <input id="wm-date" type="text" maxlength="20">
+          </div>
+          <div>
+            <label for="wm-opacity">Watermark Opacity (<span id="wm-opacity-val">28%</span>)</label>
+            <input id="wm-opacity" type="range" min="10" max="60" value="28" style="width:100%;">
+            <p id="wm-warn" class="muted hidden" style="color:var(--warn);margin:4px 0 0;">Opacity below 15% may be hard to read on phone screens.</p>
+          </div>
+          <label class="row" style="font-weight:500;">
+            <input id="wm-toggle" type="checkbox" checked> Enable diagonal watermark
+          </label>
+        </div>
+ 
+        <div class="row">
+          <button id="btn-download" type="button" class="btn">Download Safe Image</button>
+          <button id="btn-share" type="button" class="btn btn-secondary hidden">Share Image</button>
+          <button id="btn-link-open" type="button" class="btn btn-secondary">Create Expiring Link</button>
+        </div>
+        <p id="export-info" class="muted" style="margin:0;"></p>
+ 
+        <!-- Phase 4 Encrypted Link Drawer -->
+        <div id="link-panel" class="card stack hidden" style="margin:0;box-shadow:none;">
+          <h2 style="margin:0;font-size:1.05rem;">3. Create Encrypted Self-Destructing Link</h2>
+          <p class="muted" style="margin:0;">Encrypted inside your browser with AES-256-GCM. The server cannot read your image.</p>
+          <div class="row">
+            <div style="flex:1;min-width:130px;">
+              <label for="link-ttl">Expires After</label>
+              <select id="link-ttl">
+                <option value="1h">1 Hour</option>
+                <option value="6h">6 Hours</option>
+                <option value="24h" selected>24 Hours</option>
+              </select>
+            </div>
+            <div style="flex:1;min-width:130px;">
+              <label for="link-views">Max Views</label>
+              <select id="link-views">
+                <option value="1" selected>1 View (Burn after reading)</option>
+                <option value="3">3 Views</option>
+                <option value="5">5 Views</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="link-pw">Optional Password (share separately by call/SMS)</label>
+            <input id="link-pw" type="password" placeholder="Leave blank for random-key link">
+          </div>
+          <div id="turnstile-box"></div>
+          <button id="btn-create-link" type="button" class="btn">Encrypt &amp; Generate Link</button>
+          <p id="link-error" class="muted" style="color:var(--bad);margin:0;"></p>
+ 
+          <div id="link-result" class="stack hidden">
+            <div class="notice">
+              <strong>Share Link (send to recipient):</strong>
+              <input id="out-view-url" type="text" readonly style="margin-top:6px;">
+              <div class="row" style="margin-top:8px;">
+                <button id="btn-copy-view" type="button" class="btn btn-secondary">Copy Link</button>
+                <a id="btn-wa-view" class="btn btn-secondary" target="_blank" rel="noopener">Share on WhatsApp</a>
+              </div>
+            </div>
+            <div class="notice notice-warn">
+              <strong>Private Manage / Delete Link (save for yourself — never share):</strong>
+              <input id="out-manage-url" type="text" readonly style="margin-top:6px;">
+              <button id="btn-copy-manage" type="button" class="btn btn-secondary" style="margin-top:8px;">Copy Delete Link</button>
+            </div>
+            <p id="out-expiry" class="muted" style="margin:0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/shield.js"></script>
+</body>
+</html>

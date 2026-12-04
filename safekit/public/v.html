@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protected Document</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <section class="card stack">
+      <h1 style="margin:0;font-size:1.4rem;">Protected Document</h1>
+      <p id="v-msg" class="muted" style="margin:0;">Checking link status...</p>
+
+      <div id="pw-wrap" class="hidden">
+        <label for="v-pw">Password</label>
+        <input id="v-pw" type="password" placeholder="Enter link password">
+      </div>
+
+      <div id="reveal-controls" class="row hidden">
+        <button id="btn-reveal" type="button" class="btn">Reveal Document</button>
+        <button id="btn-report" type="button" class="btn btn-secondary">Report &amp; Delete</button>
+      </div>
+
+      <div id="doc-card" class="stack hidden">
+        <img id="doc-img" alt="Protected document" style="max-width:100%;border-radius:8px;">
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/viewer.js"></script>
+</body>
+</html>
