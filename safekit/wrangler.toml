@@ -1,12 +1,15 @@
 name = "safekit"
 main = "src/index.js"
-compatibility_date = "2026-11-01"
+compatibility_date = "2025-09-27"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "safekit-db"
 database_id = "86fa87a5-c437-4dfb-b9b2-00d9ae4822c6"
-migrations_dir = "migrations"
 
 [ai]
 binding = "AI"
@@ -15,13 +18,9 @@ binding = "AI"
 crons = ["0 * * * *"]
 
 [vars]
-AI_ENABLED = "true"
 UPLOADS_ENABLED = "true"
+AI_ENABLED = "true"
 AI_DAILY_CALL_CAP = "150"
 LINKS_PER_VISITOR_PER_DAY = "50"
 MAX_CIPHERTEXT_CHARS = "1400000"
-TURNSTILE_SITE_KEY = "0x4AAAAAAGd4dhW34_DKm9uN"
-
-[assets]
-directory = "./public"
-binding = "ASSETS"
+TURNSTILE_SITE_KEY = "0x4AAAAAAAGd4dhm34_DKm9uN"

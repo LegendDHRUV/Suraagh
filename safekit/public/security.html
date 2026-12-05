@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070D">
+  <title>Security</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+    <div class="page-head reveal">
+      <span class="eyebrow">Cryptography &amp; Threat Model</span>
+      <h1>Security <span class="grad-text">Overview</span></h1>
+      <p class="muted">How client-side encryption protects your documents—and where technical limits lie.</p>
+    </div>
+
+    <section class="card stack reveal prose" style="--d:.08s;">
+      <h2>1. Summary of Threat Model</h2>
+      <p><span data-app-name>AppShield</span> is designed to protect everyday ID documents against two primary risks: <strong>over-sharing</strong> (sending unmasked digits or reusable copies without a purpose stamp) and <strong>server-side exposure</strong> (preventing the hosting server, database logs, or storage leaks from revealing uploaded files).</p>
+      <p>By performing pixel redaction, EXIF removal, and encryption inside the Web Crypto API before upload, the server acts strictly as a blind relay for time-bounded ciphertext.</p>
+
+      <h2>2. Encryption Specifications</h2>
+      <ul>
+        <li><strong>Cipher:</strong> <code>AES-256-GCM</code> (authenticated encryption with 128-bit authentication tag) via native browser <code>SubtleCrypto</code>.</li>
+        <li><strong>Key Derivation (Optional Password):</strong> <code>PBKDF2-HMAC-SHA256</code> with <strong>310,000 iterations</strong> and a random 128-bit salt when a user supplies a custom passphrase.</li>
+        <li><strong>Initialization Vector:</strong> A fresh cryptographically random <strong>96-bit IV</strong> (<code>crypto.getRandomValues</code>) is generated for every single upload.</li>
+        <li><strong>Zero-Knowledge Key Transport:</strong> Random link keys live exclusively in the URL <code>#fragment</code> and are never transmitted in HTTP headers or query strings.</li>
+      </ul>
+
+      <h2>3. Honest Security Limits</h2>
+      <p>No web tool can defeat every threat. You should keep these real-world boundaries in mind:</p>
+      <ul>
+        <li><strong>Screenshots &amp; Cameras:</strong> Once a recipient decrypts and views an image on their screen, software cannot stop them from taking a screenshot or photographing their display with another phone. Always mask unnecessary digits and add a clear purpose watermark first.</li>
+        <li><strong>Compromised Devices:</strong> If either the sender's or recipient's device is infected with keyloggers, screen-recording malware, or malicious browser extensions, client-side encryption cannot protect data visible in browser memory.</li>
+        <li><strong>Link Forwarding:</strong> Anyone who receives the full URL (including the <code>#fragment</code>) before max views or expiry is reached can open the document unless an optional password is set.</li>
+      </ul>
+
+      <h2>4. Responsible Disclosure</h2>
+      <p>If you discover a security vulnerability, XSS vector, cryptographic flaw, or abuse bypass, please report it privately to <a data-contact-email>security-contact@example.com</a> before public disclosure so we can investigate and patch it promptly.</p>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

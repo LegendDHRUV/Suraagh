@@ -20,6 +20,106 @@ const saltB64 = hashParams.get('s');
 let metaInfo = null;
 let fetched = null;
 let revealing = false;
+let shieldController = null;
+
+async function renderProtectedCanvas(blob) {
+  if (shieldController) shieldController.abort();
+  shieldController = new AbortController();
+  const { signal } = shieldController;
+
+  docImg.classList.add('hidden');
+  docImg.removeAttribute('src');
+
+  const oldStage = docCard.querySelector('.shield-stage');
+  if (oldStage) oldStage.remove();
+
+  const stage = document.createElement('div');
+  stage.className = 'shield-stage is-locked';
+  stage.tabIndex = 0;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'shield-canvas';
+
+  const curtain = document.createElement('div');
+  curtain.className = 'shield-curtain';
+  const title = document.createElement('strong');
+  title.textContent = 'Protected View';
+  const hint = document.createElement('span');
+  hint.textContent = 'Press and hold here to view';
+  curtain.append(title, hint);
+
+  stage.append(canvas, curtain);
+  docCard.prepend(stage);
+
+  const ctx = canvas.getContext('2d');
+  if (typeof createImageBitmap === 'function') {
+    const bitmap = await createImageBitmap(blob);
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+  } else {
+    const url = URL.createObjectURL(blob);
+    await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        resolve();
+      };
+      img.onerror = (err) => {
+        URL.revokeObjectURL(url);
+        reject(err);
+      };
+      img.src = url;
+    });
+  }
+
+  const lock = () => stage.classList.add('is-locked');
+  const unlock = (e) => {
+    if (e) e.preventDefault();
+    if (document.visibilityState === 'visible') {
+      stage.classList.remove('is-locked');
+    }
+  };
+
+  stage.addEventListener('pointerdown', unlock, { signal });
+  stage.addEventListener('pointerup', lock, { signal });
+  stage.addEventListener('pointercancel', lock, { signal });
+  stage.addEventListener('pointerleave', lock, { signal });
+  stage.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
+  stage.addEventListener('dragstart', (e) => e.preventDefault(), { signal });
+
+  window.addEventListener('pointerup', lock, { signal });
+  window.addEventListener('pointercancel', lock, { signal });
+  window.addEventListener('blur', lock, { signal });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) lock();
+  }, { signal });
+
+  const blockCaptureKey = (e) => {
+    const key = (e.key || '').toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+    const blocked =
+      e.key === 'PrintScreen' ||
+      (mod && ['s', 'p', 'u'].includes(key)) ||
+      (mod && e.shiftKey && ['3', '4', '5', 's', 'i'].includes(key));
+
+    if (blocked) {
+      e.preventDefault();
+      lock();
+      if (e.key === 'PrintScreen' && navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText('').catch(() => {});
+      }
+      msgEl.textContent = 'Saving, printing, and screen capture shortcuts are restricted on this view.';
+    }
+  };
+
+  window.addEventListener('keydown', blockCaptureKey, { signal });
+  window.addEventListener('keyup', blockCaptureKey, { signal });
+}
 
 async function init() {
   if (!id || (!keyB64 && !saltB64)) {
@@ -90,13 +190,14 @@ btnReveal.addEventListener('click', async () => {
       : await decryptRandomKey(ct, keyB64);
 
     const blob = new Blob([decrypted.bytes], { type: decrypted.meta.type || 'image/jpeg' });
-    docImg.src = URL.createObjectURL(blob);
+    await renderProtectedCanvas(blob);
+
     docCard.classList.remove('hidden');
     controls.classList.add('hidden');
     pwWrap.classList.add('hidden');
     msgEl.textContent = viewsLeft === 0
-      ? 'Document revealed and permanently deleted from the server.'
-      : `Document revealed. Views remaining: ${viewsLeft}.`;
+      ? 'Press and hold the card to view. Permanently deleted from the server; saving and printing are disabled.'
+      : `Press and hold the card to view. Views remaining: ${viewsLeft}. Saving and printing are disabled.`;
 
     if (viewsLeft === 0) {
       history.replaceState(null, '', location.pathname + location.search);

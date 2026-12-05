@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070D">
+  <title>How It Works</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+    <div class="page-head reveal">
+      <span class="eyebrow">Architecture &amp; Trust</span>
+      <h1>How <span class="grad-text" data-app-name>AppShield</span> Works</h1>
+      <p class="muted">Sensitive photo editing and scam checks run locally on your device before a single byte touches the network.</p>
+    </div>
+
+    <section class="card stack reveal prose" style="--d:.08s;">
+      <h2>1. Browser vs. Server Split</h2>
+      <p><strong>What stays in your browser:</strong> Raw ID photos, redaction coordinates, purpose watermarks, EXIF/GPS metadata scrubbing, regex scam checks, and password strength analysis never leave your device.</p>
+      <p><strong>What touches the server:</strong> Only when you explicitly click <em>Encrypt &amp; Generate Link</em> does your browser upload an already-encrypted binary blob (ciphertext) to Cloudflare Workers and D1 storage. If you only download the redacted image, zero network requests are made.</p>
+
+      <h2>2. AES-256-GCM + URL <code>#fragment</code> Encryption</h2>
+      <p>When you create an expiring link, your browser generates a random 256-bit key locally and encrypts your exported JPEG using <strong>AES-256-GCM</strong> before upload.</p>
+      <p>The decryption key is placed strictly inside the URL hash fragment (everything after <code>#</code>, such as <code>/v.html?id=abc#secretKey</code>). By web browser specification, the <code>#fragment</code> is never sent in HTTP requests to the server—meaning the server only stores unreadable ciphertext and cannot decrypt your document even if inspected.</p>
+
+      <h2>3. Step-by-Step Airplane Mode Proof</h2>
+      <p>You can verify offline local processing yourself in under 30 seconds:</p>
+      <ol>
+        <li>Open <a href="/shield.html">ID Shield</a> in your browser so the static page is loaded.</li>
+        <li>Turn on <strong>Airplane Mode</strong> or disconnect your Wi-Fi and mobile data completely.</li>
+        <li>Pick an ID photo, draw black redaction boxes over sensitive digits, and apply a diagonal purpose watermark.</li>
+        <li>Click <strong>Download Safe Image</strong>—your browser exports a clean, EXIF-stripped JPEG immediately with zero internet connection.</li>
+      </ol>
+      <div class="notice">
+        <strong>Result:</strong> Because redaction, watermarking, and EXIF stripping execute inside local HTML5 Canvas memory, offline mode works identically to online mode.
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>View Protected Link</title>
+  <meta name="description" content="Open this encrypted, self-destructing document securely in your browser.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Encrypted File — SafeKit">
+  <meta property="og:description" content="Tap to reveal this self-destructing encrypted document.">
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/app.css">
 </head>
@@ -12,7 +17,7 @@
   <main class="wrap">
     <section class="card stack">
       <h1 style="margin:0;font-size:1.4rem;">Protected Link Viewer</h1>
-      <p id="status" class="muted" style="margin:0;">Checking link status...</p>
+      <p id="status" class="muted" role="status" aria-live="polite" style="margin:0;">Checking link status...</p>
 
       <div id="pw-wrap" class="hidden">
         <label for="view-pw">Password</label>
@@ -23,7 +28,7 @@
         <button id="btn-reveal" type="button" class="btn" disabled>Reveal Image</button>
       </div>
 
-      <p id="view-error" class="muted" style="color:var(--bad);margin:0;"></p>
+      <p id="view-error" class="muted" role="alert" style="color:var(--bad);margin:0;"></p>
 
       <div id="output-wrap" class="stack hidden">
         <img id="revealed-img" alt="Shared protected document" style="max-width:100%;border-radius:8px;">
