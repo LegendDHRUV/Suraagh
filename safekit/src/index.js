@@ -6,6 +6,8 @@ import {
   deleteLink,
   reportLink
 } from './routes/links.js';
+import { explain } from './routes/explain.js';
+import { unshorten } from './routes/unshorten.js';
 
 export default {
   async fetch(req, env) {
@@ -24,6 +26,14 @@ export default {
 
       if (pathname === '/api/links' && method === 'POST') {
         return await createLink(req, env);
+      }
+
+      if (pathname === '/api/explain' && method === 'POST') {
+        return await explain(req, env);
+      }
+
+      if (pathname === '/api/unshorten' && method === 'POST') {
+        return await unshorten(req, env);
       }
 
       const linkMatch = pathname.match(/^\/api\/links\/([^/]+)(?:\/(reveal|report))?$/);

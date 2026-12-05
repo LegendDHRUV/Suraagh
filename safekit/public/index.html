@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070D">
   <title>Home</title>
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -11,43 +12,119 @@
 <body>
   <header id="site-header"></header>
   <main class="wrap">
-    <section class="card stack">
-      <h1 style="margin:0;font-size:1.65rem;line-height:1.25;">Share your ID safely. Spot scams in seconds.</h1>
-      <p class="muted" data-app-tagline style="margin:0;"></p>
-      <div class="row">
-        <a class="btn" href="/shield.html">Protect my ID</a>
-        <a class="btn btn-secondary" href="/scam.html">Check a message</a>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="stack" style="gap:20px;">
+        <span class="eyebrow reveal">Privacy for everyday India</span>
+        <h1 class="display reveal" style="--d:.08s;">Share the proof.<br>Hide the <span class="redact"><span class="grad-text">number.</span></span></h1>
+        <p class="lead reveal" style="--d:.16s;">Cover your ID digits, stamp why you are sharing it, and send a link that locks itself. Everything happens in your phone, not on our server.</p>
+        <div class="hero-cta reveal" style="--d:.24s;">
+          <a class="btn btn-lg" href="/shield.html">Protect my ID</a>
+          <a class="btn btn-lg btn-secondary" href="/scam.html">Check a message</a>
+        </div>
+        <div class="mini-trust reveal" style="--d:.32s;">
+          <span><i data-icon="lock"></i> No account</span>
+          <span><i data-icon="eye"></i> No tracking</span>
+          <span><i data-icon="offline"></i> Works offline</span>
+        </div>
       </div>
-      <div class="notice">
-        <strong>Privacy guarantee:</strong> Your ID images are redacted, watermarked, and encrypted inside your browser before anything is uploaded.
+
+      <div class="demo-wrap reveal" style="--d:.2s;" aria-hidden="true">
+        <div class="idcard">
+          <div class="idcard-top"><span class="chip-tag">SAMPLE ID</span><span>DEMO ONLY</span></div>
+          <div class="idcard-body">
+            <div class="avatar"></div>
+            <div><b>SAMPLE PERSON</b><span>DOB 01/01/2000</span></div>
+          </div>
+          <div class="idnum">
+            <span>1234</span><span>5678</span><span>9012</span>
+            <i class="mask"></i>
+          </div>
+          <div class="wm">
+            <span>FOR PG VERIFICATION ONLY — DEC 2026 — FOR PG VERIFICATION ONLY — DEC 2026</span>
+            <span>FOR PG VERIFICATION ONLY — DEC 2026 — FOR PG VERIFICATION ONLY — DEC 2026</span>
+            <span>FOR PG VERIFICATION ONLY — DEC 2026 — FOR PG VERIFICATION ONLY — DEC 2026</span>
+            <span>FOR PG VERIFICATION ONLY — DEC 2026 — FOR PG VERIFICATION ONLY — DEC 2026</span>
+            <span>FOR PG VERIFICATION ONLY — DEC 2026 — FOR PG VERIFICATION ONLY — DEC 2026</span>
+            <span>FOR PG VERIFICATION ONLY — DEC 2026 — FOR PG VERIFICATION ONLY — DEC 2026</span>
+          </div>
+          <div class="sealtag"><i data-icon="lock" style="display:inline-flex;"></i> ENCRYPTED · BURNS AFTER 1 VIEW</div>
+        </div>
+        <span class="float-badge b1"><i data-icon="check" style="display:inline-flex;"></i> EXIF stripped</span>
+        <span class="float-badge b2"><i data-icon="flame" style="display:inline-flex;"></i> Self-destructs</span>
       </div>
     </section>
- 
-    <section class="card stack">
-      <h2 style="margin:0;font-size:1.15rem;">1. ID Shield + Expiring Links</h2>
-      <p class="muted" style="margin:0;">Cover sensitive digits with solid black boxes, stamp a purpose watermark, strip hidden GPS/EXIF metadata, and optionally create a self-destructing encrypted link.</p>
-      <div><a href="/shield.html">Open ID Shield &rarr;</a></div>
+
+    <!-- USE-CASE MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PG rental</span><span>Job onboarding</span><span>Bank KYC</span><span>Hotel check-in</span><span>SIM purchase</span><span>Gym joining</span><span>College forms</span><span>Visa agents</span>
+        <span>PG rental</span><span>Job onboarding</span><span>Bank KYC</span><span>Hotel check-in</span><span>SIM purchase</span><span>Gym joining</span><span>College forms</span><span>Visa agents</span>
+      </div>
+    </div>
+
+    <!-- FEATURES (BENTO) -->
+    <div class="section-title">
+      <span class="eyebrow">Your digital armor</span>
+      <h2>Three tools. <span class="grad-text">One calm place.</span></h2>
+    </div>
+    <section class="bento">
+      <a class="card tile wide glow reveal" href="/shield.html">
+        <span class="ico-bubble"><i data-icon="shield" style="display:inline-flex;"></i></span>
+        <h3>ID Shield + Expiring Links</h3>
+        <p>Draw black boxes over sensitive digits, stamp a purpose like “For PG verification only”, strip hidden GPS data, then send an encrypted link that deletes itself.</p>
+        <span class="go">Open ID Shield <i data-icon="arrow" style="display:inline-flex;"></i></span>
+      </a>
+      <a class="card tile reveal" style="--d:.08s;" href="/scam.html">
+        <span class="ico-bubble lime"><i data-icon="alert" style="display:inline-flex;"></i></span>
+        <h3>Scam Guard</h3>
+        <p>Paste a strange message. Get a 0–100 risk score and plain reasons, in English or Hinglish.</p>
+        <span class="go">Check a message <i data-icon="arrow" style="display:inline-flex;"></i></span>
+      </a>
+      <a class="card tile half reveal" style="--d:.12s;" href="/hygiene.html">
+        <span class="ico-bubble dark"><i data-icon="key" style="display:inline-flex;"></i></span>
+        <h3>Digital Hygiene</h3>
+        <p>Make strong passphrases, check a password against known leaks privately, and finish a 2-minute safety checklist for UPI, WhatsApp and SIM.</p>
+        <span class="go">Open Hygiene Tools <i data-icon="arrow" style="display:inline-flex;"></i></span>
+      </a>
+      <a class="card tile half reveal" style="--d:.16s;" href="/how-it-works.html">
+        <span class="ico-bubble dark"><i data-icon="eye" style="display:inline-flex;"></i></span>
+        <h3>Do not trust us. Test us.</h3>
+        <p>The whole app is open source. See exactly how your files are protected, and prove it yourself in Airplane Mode.</p>
+        <span class="go">See how it works <i data-icon="arrow" style="display:inline-flex;"></i></span>
+      </a>
     </section>
- 
-    <section class="card stack">
-      <h2 style="margin:0;font-size:1.15rem;">2. Scam, Link &amp; Fake-Offer Guard</h2>
-      <p class="muted" style="margin:0;">Paste a suspicious WhatsApp, SMS, or job-offer message to get a 0–100 risk score, expanded short links, plain-language reasons, and a shareable warning card.</p>
-      <div><a href="/scam.html">Open Scam Guard &rarr;</a></div>
+
+    <!-- HOW IT FLOWS -->
+    <div class="section-title">
+      <span class="eyebrow">30 seconds, start to finish</span>
+      <h2>From risky photo to <span class="grad-text">safe link</span></h2>
+    </div>
+    <section class="flow">
+      <div class="card"><span class="ico-bubble"><i data-icon="upload" style="display:inline-flex;"></i></span><h3>Pick a photo</h3><p class="muted">It never leaves your phone.</p></div>
+      <div class="card"><span class="ico-bubble"><i data-icon="shield" style="display:inline-flex;"></i></span><h3>Cover the digits</h3><p class="muted">Solid black. Never blur.</p></div>
+      <div class="card"><span class="ico-bubble"><i data-icon="stamp" style="display:inline-flex;"></i></span><h3>Stamp the purpose</h3><p class="muted">So nobody can reuse it.</p></div>
+      <div class="card"><span class="ico-bubble lime"><i data-icon="flame" style="display:inline-flex;"></i></span><h3>Send &amp; self-destruct</h3><p class="muted">Locked link, gone after use.</p></div>
     </section>
- 
-    <section class="card stack">
-      <h2 style="margin:0;font-size:1.15rem;">3. Digital Hygiene</h2>
-      <p class="muted" style="margin:0;">Generate strong passphrases, check passwords against breaches via k-anonymity, and run a 2-minute UPI, WhatsApp, and SIM safety checklist.</p>
-      <div><a href="/hygiene.html">Open Hygiene Tools &rarr;</a></div>
+
+    <!-- PROOF NUMBERS -->
+    <section class="stats">
+      <div class="stat"><b><span data-count="256">0</span>-bit</b><span>AES encryption</span></div>
+      <div class="stat"><b><span data-count="17">0</span></b><span>Scam checks</span></div>
+      <div class="stat"><b>≤<span data-count="24">0</span>h</b><span>Max link life</span></div>
+      <div class="stat"><b>0</b><span>Accounts needed</span></div>
     </section>
- 
-    <section class="card stack">
-      <h2 style="margin:0;font-size:1.1rem;">Don't trust us — test us in Airplane Mode</h2>
-      <p class="muted" style="margin:0;">Open ID Shield, turn off your internet, pick an image, mask digits, and export. It works offline because nothing needs a server. <a href="/how-it-works.html">See how it works</a>.</p>
+
+    <!-- CTA -->
+    <section class="card glow cta-band stack" style="margin-top:34px;">
+      <i class="ico-bubble lime" data-icon="offline" style="display:inline-grid;"></i>
+      <h2>Switch on Airplane Mode. <span class="grad-text">It still works.</span></h2>
+      <p class="muted" style="max-width:520px;">Open ID Shield, turn off your internet, pick a photo, cover the digits and download it. That is the proof that nothing needs our server.</p>
+      <a class="btn btn-lime btn-lg" href="/shield.html">Try it now</a>
     </section>
   </main>
   <footer id="site-footer"></footer>
   <script type="module" src="/js/home.js"></script>
 </body>
 </html>
-

@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070D">
   <title>Page Not Found</title>
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
   <header id="site-header"></header>
-  <main class="wrap">
-    <section class="card stack">
-      <h1 style="margin:0;">Page not found</h1>
-      <p class="muted">The page you opened does not exist or the link has expired.</p>
-      <div><a class="btn" href="/">Back to home</a></div>
+  <main class="wrap narrow">
+    <section class="card glow stack" style="text-align:center;align-items:center;padding:48px 22px;">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="display">This page got <span class="redact"><span class="grad-text">redacted.</span></span></h1>
+      <p class="muted" style="max-width:420px;">The page you opened does not exist, or the link has expired and deleted itself. That is a feature, not a bug.</p>
+      <a class="btn btn-lg" href="/">Back to home</a>
     </section>
   </main>
   <footer id="site-footer"></footer>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070D">
+  <title>Scam Guard</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Tool 02 · Instant risk check</span>
+      <h1>Scam <span class="grad-text">Guard</span></h1>
+      <p class="muted">Paste any suspicious WhatsApp, SMS, email, job offer or link. Phone numbers, emails and ID numbers are scrubbed on your device before any optional AI check. Names and addresses are not, so remove them yourself.</p>
+    </div>
+
+    <section class="card stack reveal" style="--d:.08s;">
+      <div class="scan-wrap">
+        <label for="scam-input">Message or Link (max 3,000 characters)</label>
+        <textarea id="scam-input" maxlength="3000" placeholder="Paste suspicious text or link here..."></textarea>
+      </div>
+
+      <div class="row">
+        <span class="muted">Try an example:</span>
+        <button type="button" class="chip" data-sample="Scan this QR code and enter PIN to receive Rs 5000 refund immediately">UPI refund trick</button>
+        <button type="button" class="chip" data-sample="Congratulations! Internship offer letter ready. Pay registration fee Rs 999 to confirm joining. Contact hr.company@gmail.com">Fake internship fee</button>
+        <button type="button" class="chip" data-sample="Your OTP is 482910. Do not share with anyone.">Real bank OTP</button>
+      </div>
+
+      <div id="scam-turnstile"></div>
+
+      <div class="row">
+        <button id="btn-check" type="button" class="btn">Check Risk Score</button>
+        <button id="btn-paste" type="button" class="btn btn-secondary">Paste from Clipboard</button>
+        <button id="btn-clear-scam" type="button" class="btn btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <section id="scam-result" class="card glow stack hidden">
+      <div class="result-head">
+        <div class="gauge" aria-hidden="false">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="52"></circle>
+            <circle class="bar" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="gauge-num"><span id="res-score">0</span><small>/ 100</small></div>
+        </div>
+        <div class="result-meta">
+          <span id="res-badge" class="pill">LOW WARNING SIGNS</span>
+          <p id="res-summary" style="margin:0;font-weight:650;font-size:1.05rem;"></p>
+        </div>
+      </div>
+      <div id="res-unshortened" class="notice hidden"></div>
+
+      <div>
+        <h2 style="margin:0 0 10px;">Detected signals</h2>
+        <ul id="res-reasons"></ul>
+      </div>
+
+      <div class="card flat stack">
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Plain-language explanation</h2>
+          <div class="row">
+            <button id="btn-lang-en" type="button" class="chip">English</button>
+            <button id="btn-lang-hi" type="button" class="chip">Hinglish</button>
+          </div>
+        </div>
+        <p id="res-explain-note" class="muted" style="margin:0;"></p>
+        <div id="res-explain-body" style="white-space:pre-line;"></div>
+      </div>
+
+      <details>
+        <summary class="muted">See privacy-scrubbed text sent for optional AI check</summary>
+        <pre id="res-scrubbed" style="white-space:pre-wrap;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:12px;border-radius:10px;border:1px solid var(--border);"></pre>
+      </details>
+
+      <div class="notice notice-warn">
+        <strong>Disclaimer:</strong> This is a risk signal, not a guarantee. A new scam may score low. Never share OTP or UPI PIN, and never pay to receive money or a job. Report cyber fraud on the official National Cyber Crime Portal or helpline 1930.
+      </div>
+
+      <div class="row">
+        <button id="btn-card" type="button" class="btn btn-lime">Share / Download Warning Card</button>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/scam.js"></script>
+</body>
+</html>

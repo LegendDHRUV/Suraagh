@@ -1,15 +1,15 @@
-import { initChrome, APP_CONFIG } from './common.js';
+import { initChrome, APP_CONFIG, toast as showToast } from './common.js';
 import { createSecureLink } from './api.js';
 
 initChrome('ID Shield');
 
-const TURNSTILE_SITE_KEY = APP_CONFIG?.turnstileSiteKey || '0x4AAAAAAGd4dhW34_DKm9uN';
-
-const canvas = document.getElementById('id-canvas');
-const ctx = canvas.getContext('2d');
+const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('file-input');
+const dzName = dropzone?.querySelector('.dz-name');
 const fileError = document.getElementById('file-error');
 const editorArea = document.getElementById('editor-area');
+const canvas = document.getElementById('id-canvas');
+const ctx = canvas.getContext('2d');
 const boxStatus = document.getElementById('box-status');
 const exportInfo = document.getElementById('export-info');
 
@@ -21,12 +21,10 @@ const wmOpacity = document.getElementById('wm-opacity');
 const wmOpacityVal = document.getElementById('wm-opacity-val');
 const wmWarn = document.getElementById('wm-warn');
 const wmToggle = document.getElementById('wm-toggle');
+const linkTtl = document.getElementById('link-ttl');
+const linkViews = document.getElementById('link-views');
 
-const errEl = document.getElementById('link-error');
-const resEl = document.getElementById('link-result');
-
-const now = new Date();
-wmDate.value = now.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+wmDate.value = new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
 
 const state = {
   img: null,
@@ -34,14 +32,17 @@ const state = {
   h: 0,
   boxes: [],
   redo: [],
-  drawing: null
+  drawing: null,
+  wmPreset: wmPreset ? wmPreset.value : 'For PG verification only',
+  ttl: linkTtl ? linkTtl.value : '24h',
+  maxViews: linkViews ? Number(linkViews.value) : 1
 };
 
 let turnstileWidgetId = null;
 let turnstileToken = '';
 
 function getWatermarkText() {
-  const base = wmPreset.value === 'custom' ? wmCustom.value.trim() : wmPreset.value;
+  const base = state.wmPreset === 'custom' ? wmCustom.value.trim() : state.wmPreset;
   const dt = wmDate.value.trim();
   return [base, dt].filter(Boolean).join(' — ');
 }
@@ -60,7 +61,7 @@ function render(targetCtx = ctx, w = state.w, h = state.h) {
     const a = state.drawing.start;
     const b = state.drawing.cur;
     targetCtx.fillStyle = 'rgba(0, 0, 0, 0.55)';
-    targetCtx.strokeStyle = '#3B82F6';
+    targetCtx.strokeStyle = '#6366F1';
     targetCtx.lineWidth = Math.max(2, Math.round(w * 0.003));
     const rx = Math.min(a.x, b.x) * w;
     const ry = Math.min(a.y, b.y) * h;
@@ -80,7 +81,7 @@ function drawWatermark(targetCtx, w, h, text, opacity) {
   const size = Math.max(18, Math.round(Math.min(w, h) * 0.042));
   targetCtx.save();
   targetCtx.globalAlpha = opacity;
-  targetCtx.fillStyle = '#C62828';
+  targetCtx.fillStyle = '#DC2626';
   targetCtx.font = `700 ${size}px system-ui, Arial, sans-serif`;
   targetCtx.textAlign = 'center';
   targetCtx.textBaseline = 'middle';
@@ -104,16 +105,17 @@ function drawWatermark(targetCtx, w, h, text, opacity) {
 function updateBoxStatus() {
   const n = state.boxes.length;
   boxStatus.textContent = n === 0
-    ? 'No redaction boxes drawn yet. Drag over digits to cover them.'
-    : `${n} redaction box${n === 1 ? '' : 'es'} applied.`;
+    ? 'Drag across sensitive digits to black them out'
+    : `${n} redaction box${n === 1 ? '' : 'es'} locked (solid pixel wipe)`;
 }
 
 async function loadImage(file) {
-  fileError.textContent = '';
+  fileError.classList.add('hidden');
   exportInfo.textContent = '';
   if (!file) return;
   if (file.size > 15 * 1024 * 1024) {
-    fileError.textContent = 'File too large. Please pick an image under 15 MB.';
+    fileError.textContent = 'File exceeds 15 MB limit.';
+    fileError.classList.remove('hidden');
     return;
   }
   try {
@@ -128,15 +130,50 @@ async function loadImage(file) {
     state.boxes = [];
     state.redo = [];
 
+    if (dzName) dzName.textContent = file.name;
+    dropzone?.classList.add('has-file');
     canvas.width = state.w;
     canvas.height = state.h;
+    dropzone?.classList.add('hidden');
     editorArea.classList.remove('hidden');
     updateBoxStatus();
     render();
+    showToast('Photo loaded locally in browser');
   } catch {
-    fileError.textContent = 'Could not decode this image. If it is HEIC on non-Safari, take a JPG/PNG screenshot instead.';
+    fileError.textContent = 'Could not decode image. For HEIC outside Safari, use a JPG/PNG screenshot.';
+    fileError.classList.remove('hidden');
   }
 }
+
+if (dropzone) {
+  ['dragenter', 'dragover'].forEach(ev => {
+    dropzone.addEventListener(ev, e => {
+      e.preventDefault();
+      dropzone.classList.add('drag');
+      dropzone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(ev => {
+    dropzone.addEventListener(ev, e => {
+      e.preventDefault();
+      dropzone.classList.remove('drag');
+      dropzone.classList.remove('dragover');
+    });
+  });
+  dropzone.addEventListener('drop', e => {
+    const file = e.dataTransfer?.files?.[0];
+    if (file) loadImage(file);
+  });
+}
+
+fileInput.addEventListener('change', e => loadImage(e.target.files?.[0]));
+document.getElementById('btn-replace')?.addEventListener('click', () => {
+  fileInput.value = '';
+  fileInput.click();
+});
+document.getElementById('btn-tip')?.addEventListener('click', () => {
+  document.getElementById('mask-tip')?.classList.toggle('hidden');
+});
 
 function pointerPos(e) {
   const r = canvas.getBoundingClientRect();
@@ -153,13 +190,11 @@ canvas.addEventListener('pointerdown', e => {
   state.drawing = { start: p, cur: p };
   render();
 });
-
 canvas.addEventListener('pointermove', e => {
   if (!state.drawing) return;
   state.drawing.cur = pointerPos(e);
   render();
 });
-
 canvas.addEventListener('pointerup', e => {
   if (!state.drawing) return;
   const a = state.drawing.start;
@@ -178,9 +213,49 @@ canvas.addEventListener('pointerup', e => {
   updateBoxStatus();
   render();
 });
-
 canvas.addEventListener('pointercancel', () => {
   state.drawing = null;
+  render();
+});
+
+wmPreset?.addEventListener('change', () => {
+  state.wmPreset = wmPreset.value;
+  wmCustomWrap.classList.toggle('hidden', state.wmPreset !== 'custom');
+  render();
+});
+wmCustom.addEventListener('input', () => render());
+wmDate.addEventListener('input', () => render());
+wmToggle.addEventListener('change', () => render());
+wmOpacity.addEventListener('input', () => {
+  wmOpacityVal.textContent = `${wmOpacity.value}%`;
+  wmWarn.classList.toggle('hidden', Number(wmOpacity.value) >= 15);
+  render();
+});
+
+linkTtl?.addEventListener('change', () => {
+  state.ttl = linkTtl.value;
+});
+linkViews?.addEventListener('change', () => {
+  state.maxViews = Number(linkViews.value);
+});
+
+document.getElementById('btn-undo').addEventListener('click', () => {
+  if (!state.boxes.length) return;
+  state.redo.push(state.boxes.pop());
+  updateBoxStatus();
+  render();
+});
+document.getElementById('btn-redo').addEventListener('click', () => {
+  if (!state.redo.length) return;
+  state.boxes.push(state.redo.pop());
+  updateBoxStatus();
+  render();
+});
+document.getElementById('btn-clear').addEventListener('click', () => {
+  if (!state.boxes.length) return;
+  state.boxes = [];
+  state.redo = [];
+  updateBoxStatus();
   render();
 });
 
@@ -210,51 +285,10 @@ async function exportCleanBlob() {
 
 function confirmIfNoBoxes() {
   if (state.boxes.length === 0) {
-    return window.confirm('No areas are covered yet. Continue exporting anyway?');
+    return window.confirm('No digits are blacked out yet. Export anyway?');
   }
   return true;
 }
-
-fileInput.addEventListener('change', e => loadImage(e.target.files[0]));
-
-document.getElementById('btn-undo').addEventListener('click', () => {
-  if (!state.boxes.length) return;
-  state.redo.push(state.boxes.pop());
-  updateBoxStatus();
-  render();
-});
-
-document.getElementById('btn-redo').addEventListener('click', () => {
-  if (!state.redo.length) return;
-  state.boxes.push(state.redo.pop());
-  updateBoxStatus();
-  render();
-});
-
-document.getElementById('btn-clear').addEventListener('click', () => {
-  if (!state.boxes.length) return;
-  state.boxes = [];
-  state.redo = [];
-  updateBoxStatus();
-  render();
-});
-
-document.getElementById('btn-tip').addEventListener('click', () => {
-  document.getElementById('mask-tip').classList.toggle('hidden');
-});
-
-wmPreset.addEventListener('change', () => {
-  wmCustomWrap.classList.toggle('hidden', wmPreset.value !== 'custom');
-  render();
-});
-wmCustom.addEventListener('input', () => render());
-wmDate.addEventListener('input', () => render());
-wmToggle.addEventListener('change', () => render());
-wmOpacity.addEventListener('input', () => {
-  wmOpacityVal.textContent = `${wmOpacity.value}%`;
-  wmWarn.classList.toggle('hidden', Number(wmOpacity.value) >= 15);
-  render();
-});
 
 document.getElementById('btn-download').addEventListener('click', async () => {
   if (!state.img || !confirmIfNoBoxes()) return;
@@ -264,7 +298,9 @@ document.getElementById('btn-download').addEventListener('click', async () => {
   a.download = 'protected-id.jpg';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  exportInfo.textContent = `Exported clean JPEG (${Math.round(blob.size / 1024)} KB, EXIF/GPS stripped).`;
+  const kb = Math.round(blob.size / 1024);
+  exportInfo.textContent = `Exported clean JPEG (${kb} KB) with EXIF/GPS removed.`;
+  showToast(`Saved protected-id.jpg (${kb} KB)`);
 });
 
 const btnShare = document.getElementById('btn-share');
@@ -278,56 +314,72 @@ btnShare.addEventListener('click', async () => {
   }
 });
 
+function setStep(activeStep) {
+  const wrap = document.getElementById('encrypt-steps');
+  if (!wrap) return;
+  wrap.classList.remove('hidden');
+  [1, 2, 3].forEach(n => {
+    const el = document.getElementById(`st-${n}`);
+    if (el) el.className = 'step-item' + (n < activeStep ? ' done' : n === activeStep ? ' active' : '');
+  });
+}
+
 document.getElementById('btn-link-open').addEventListener('click', () => {
   const panel = document.getElementById('link-panel');
   panel.classList.toggle('hidden');
-  if (!panel.classList.contains('hidden') && turnstileWidgetId === null && window.turnstile) {
-    turnstileWidgetId = window.turnstile.render('#turnstile-box', {
-      sitekey: TURNSTILE_SITE_KEY,
-      callback: tok => {
-        turnstileToken = tok;
-        errEl.textContent = '';
-      },
-      'expired-callback': () => {
-        turnstileToken = '';
-      },
-      'error-callback': () => {
-        turnstileToken = '';
-      }
-    });
+  if (!panel.classList.contains('hidden')) {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (turnstileWidgetId === null && window.turnstile) {
+      turnstileWidgetId = window.turnstile.render('#turnstile-box', {
+        sitekey: APP_CONFIG.turnstileSiteKey,
+        callback: tok => { turnstileToken = tok; }
+      });
+    }
   }
 });
 
 document.getElementById('btn-create-link').addEventListener('click', async () => {
-  errEl.textContent = '';
+  const errEl = document.getElementById('link-error');
+  const resEl = document.getElementById('link-result');
+  errEl.classList.add('hidden');
   if (!state.img || !confirmIfNoBoxes()) return;
   if (!turnstileToken) {
-    errEl.textContent = 'Please complete the quick human verification check above.';
+    errEl.textContent = 'Complete the human verification check above first.';
+    errEl.classList.remove('hidden');
     return;
   }
+
   const btn = document.getElementById('btn-create-link');
   btn.disabled = true;
-  btn.textContent = 'Encrypting & Uploading...';
+  btn.textContent = 'Securing...';
+
   try {
+    setStep(1);
     const blob = await exportCleanBlob();
     const bytes = new Uint8Array(await blob.arrayBuffer());
+
+    setStep(2);
     const out = await createSecureLink({
       bytes,
       meta: { type: 'image/jpeg', name: 'protected-id.jpg' },
-      ttl: document.getElementById('link-ttl').value,
-      maxViews: Number(document.getElementById('link-views').value),
+      ttl: state.ttl,
+      maxViews: state.maxViews,
       password: document.getElementById('link-pw').value.trim(),
       turnstileToken
     });
+
+    setStep(4);
     document.getElementById('out-view-url').value = out.viewUrl;
     document.getElementById('out-manage-url').value = out.manageUrl;
     document.getElementById('btn-wa-view').href =
-      'https://wa.me/?text=' + encodeURIComponent(`Protected document link (expires soon): ${out.viewUrl}`);
+      'https://wa.me/?text=' + encodeURIComponent(`Protected document link (expires automatically): ${out.viewUrl}`);
     document.getElementById('out-expiry').textContent =
-      `Expires: ${new Date(out.expiresAt * 1000).toLocaleString()}`;
+      `Auto-deletes on: ${new Date(out.expiresAt * 1000).toLocaleString()}`;
     resEl.classList.remove('hidden');
+    showToast('Encrypted link created');
   } catch (err) {
     errEl.textContent = `Could not create link: ${err.message}`;
+    errEl.classList.remove('hidden');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Encrypt & Generate Link';
@@ -338,9 +390,11 @@ document.getElementById('btn-create-link').addEventListener('click', async () =>
   }
 });
 
-document.getElementById('btn-copy-view').addEventListener('click', () => {
-  navigator.clipboard.writeText(document.getElementById('out-view-url').value);
+document.getElementById('btn-copy-view').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById('out-view-url').value);
+  showToast('Share link copied to clipboard');
 });
-document.getElementById('btn-copy-manage').addEventListener('click', () => {
-  navigator.clipboard.writeText(document.getElementById('out-manage-url').value);
+document.getElementById('btn-copy-manage').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById('out-manage-url').value);
+  showToast('Private revoke link copied');
 });

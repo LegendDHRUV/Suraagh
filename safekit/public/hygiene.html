@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07070D">
+  <title>Digital Hygiene</title>
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Tool 03 · Stay one step ahead</span>
+      <h1>Digital <span class="grad-text">Hygiene</span></h1>
+      <p class="muted">Small habits that stop big losses.</p>
+    </div>
+
+    <section class="card stack reveal" style="--d:.06s;">
+      <div class="row"><span class="ico-bubble"><i data-icon="key" style="display:inline-flex;"></i></span><h2>1. Strong passphrase generator</h2></div>
+      <div class="row">
+        <select id="pass-len" style="width:auto;min-width:130px;">
+          <option value="4">4 words</option>
+          <option value="5" selected>5 words</option>
+          <option value="6">6 words</option>
+          <option value="7">7 words</option>
+        </select>
+        <button id="btn-gen" type="button" class="btn">Generate New</button>
+        <button id="btn-copy-pass" type="button" class="btn btn-secondary">Copy</button>
+      </div>
+      <input id="out-pass" type="text" readonly>
+    </section>
+
+    <section class="card stack reveal" style="--d:.12s;">
+      <div class="row"><span class="ico-bubble dark"><i data-icon="eye" style="display:inline-flex;"></i></span><h2>2. Breached password check (private)</h2></div>
+      <p class="muted" style="margin:0;">We never see your password. Only the first 5 characters of a one-way SHA-1 hash leave your browser.</p>
+      <input id="breach-input" type="password" placeholder="Type a password to test">
+      <div><button id="btn-breach" type="button" class="btn">Check Password</button></div>
+      <p id="breach-out" style="margin:0;font-weight:650;"></p>
+    </section>
+
+    <section class="card stack reveal" style="--d:.18s;">
+      <div class="row"><span class="ico-bubble lime"><i data-icon="check" style="display:inline-flex;"></i></span><h2>3. Two-minute safety checklist</h2></div>
+      <p id="checklist-progress" class="muted" style="margin:0;"></p>
+      <div id="checklist-items" class="stack" style="gap:2px;"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/hygiene.js"></script>
+</body>
+</html>
