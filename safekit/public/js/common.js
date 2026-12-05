@@ -1,12 +1,11 @@
 import { icon, initFx, toast } from './fx.js';
 
-// Central config: update these four fields in Phase 9 when you finalize branding.
 export const APP_CONFIG = {
   name: 'AppShield',
   tagline: 'Cover digits, stamp a purpose, share expiring links, and spot scams.',
   contactEmail: 'security-contact@example.com',
   repoUrl: 'https://github.com/YOUR-USERNAME/app-shield',
-  turnstileSiteKey: '1x00000000000000000000AA'
+  turnstileSiteKey: '0x4AAAAAAGd4dhW34_DKm9uN'
 };
 
 export { toast };
@@ -29,9 +28,9 @@ function currentTheme() {
 }
 
 const NAV_ITEMS = [
-  ['/shield.html', 'ID Shield', 'shield'],
-  ['/scam.html', 'Scam Guard', 'alert'],
-  ['/hygiene.html', 'Hygiene', 'check']
+  ['/shield', 'ID Shield', 'shield'],
+  ['/scam', 'Scam Guard', 'alert'],
+  ['/hygiene', 'Hygiene', 'check']
 ];
 
 export function initChrome(pageTitle) {
@@ -52,9 +51,8 @@ export function initChrome(pageTitle) {
     if (el.tagName === 'A') el.href = APP_CONFIG.repoUrl;
   });
 
-  const path = location.pathname === '/index.html' ? '/' : location.pathname;
+  const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/';
 
-  // ---------- Top bar ----------
   const headerHost = document.getElementById('site-header');
   if (headerHost) {
     headerHost.className = 'topbar';
@@ -93,7 +91,7 @@ export function initChrome(pageTitle) {
     toggle.addEventListener('click', () => {
       const next = currentTheme() === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      try { localStorage.setItem(THEME_KEY, next); } catch { /* private mode: ignore */ }
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
       paintToggle();
     });
     right.append(nav, toggle);
@@ -102,7 +100,6 @@ export function initChrome(pageTitle) {
     headerHost.replaceChildren(inner);
   }
 
-  // ---------- Mobile bottom tab bar ----------
   if (!document.querySelector('.tabbar')) {
     const bar = document.createElement('nav');
     bar.className = 'tabbar';
@@ -120,17 +117,16 @@ export function initChrome(pageTitle) {
     document.body.appendChild(bar);
   }
 
-  // ---------- Footer ----------
   const footerHost = document.getElementById('site-footer');
   if (footerHost) {
     footerHost.className = 'footer';
     const links = document.createElement('div');
     links.className = 'footer-links';
     const fItems = [
-      ['/how-it-works.html', 'How it works'],
-      ['/privacy.html', 'Privacy'],
-      ['/terms.html', 'Terms'],
-      ['/security.html', 'Security'],
+      ['/how-it-works', 'How it works'],
+      ['/privacy', 'Privacy'],
+      ['/terms', 'Terms'],
+      ['/security', 'Security'],
       [APP_CONFIG.repoUrl, 'Open Source']
     ];
     for (const [href, label] of fItems) {
@@ -148,7 +144,7 @@ export function initChrome(pageTitle) {
   initFx();
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
 }
 

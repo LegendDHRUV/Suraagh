@@ -36,12 +36,12 @@ export default {
         return await unshorten(req, env);
       }
 
-      const linkMatch = pathname.match(/^\/api\/links\/([^/]+)(?:\/(reveal|report))?$/);
+      const linkMatch = pathname.match(/^\/api\/links\/([^/]+)(?:\/(meta|reveal|report))?$/);
       if (linkMatch) {
         const id = decodeURIComponent(linkMatch[1]);
         const action = linkMatch[2] || '';
 
-        if (!action && method === 'GET') {
+        if ((!action || action === 'meta') && method === 'GET') {
           return await linkMeta(id, env);
         }
         if (!action && method === 'DELETE') {
