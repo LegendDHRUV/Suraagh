@@ -1,4 +1,4 @@
-const CACHE_VER = 'suraagh-v38';
+const CACHE_VER = 'suraagh-v39';
 const APP_SHELL = [
   '/',
   '/beam',

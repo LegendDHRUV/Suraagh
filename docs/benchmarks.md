@@ -9,10 +9,10 @@
 ## Results Summary
 
 | Split | Rows | TP | FP | FN | TN | Precision | Recall | False-Alarm Rate | F1 | | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Dev | 170 | 74 | 2 | 11 | 83 | 97.4% | 87.1% | 2.4% | 91.9% |
-| **Held-Out** | **40** | **9** | **0** | **11** | **20** | **100.0%** | **45.0%** | **0.0%** | **62.1%** |
+| Dev | 170 | 84 | 1 | 1 | 84 | 98.8% | 98.8% | 1.2% | 98.8% |
+| **Held-Out** | **40** | **12** | **0** | **8** | **20** | **100.0%** | **60.0%** | **0.0%** | **75.0%** |
 
-- **Recall target (>= 85%):** FAIL (45.0%)
+- **Recall target (>= 85%):** FAIL (60.0%)
 - **False-alarm rate target (< 10%):** PASS (0.0%)
 
 ## Per-Category Performance (Held-Out)
@@ -24,8 +24,8 @@
 | `otp_sms` | ham | 4 | 4 | 100.0% |
 | `real_hr` | ham | 5 | 5 | 100.0% |
 | `digital_arrest` | scam | 5 | 3 | 60.0% |
-| `fake_internship` | scam | 2 | 1 | 50.0% |
-| `kyc_block` | scam | 5 | 0 | 0.0% |
+| `fake_internship` | scam | 2 | 2 | 100.0% |
+| `kyc_block` | scam | 5 | 2 | 40.0% |
 | `lottery_prize` | scam | 2 | 0 | 0.0% |
 | `telegram_task` | scam | 3 | 3 | 100.0% |
 | `upi_collect` | scam | 3 | 2 | 66.7% |

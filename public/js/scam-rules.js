@@ -84,13 +84,24 @@ const RULE_META_EXTRA = {
   kyc_link: 'Account-block threat that pushes you to act',
   collect_pin: 'Asks for UPI PIN, collect approval or remote access',
   fee_to_get: 'Asks for money before giving you something',
-  task_offer: 'Paid-task offer through a chat app'
+  task_offer: 'Offers easy money for likes, reviews or tasks',
+  prize_click: 'Prize message asking you to click or claim'
 };
 
 const TEXT_RULES = [
   ['digital_arrest', 55, /(aadhaar|pan|parcel|sim|mobile number|your name).{0,120}(arrest|warrant|money laundering|drug|illegal|police|fraud complaint)|digital arrest|arrest warrant/i],
   ['kyc_link', 55, /(kyc|pan|account|netbanking|wallet|card|sim|fastag|connection).{0,100}(block|suspend|expir|terminat|disconnect|blacklist|hold|not linked|pending).{0,140}(http|www\.|bit\.ly|call|pay|cvv|update|verify)/i],
   ['collect_pin', 55, /(upi pin|collect request|anydesk|scan qr|approve upi)/i],
+  ['kyc_link', 55, /(blocked|suspended|deactivated|closed|disconnected|restricted|frozen)[\s\S]{0,160}(re-?verify|update|share|confirm|submit)[\s\S]{0,60}(otp|pan|cvv|pin|kyc|password|aadhaar)/i],
+  ['kyc_link', 55, /(will be|has been|is)\s+(blocked|suspended|deactivated|closed|disconnected|frozen)[\s\S]{0,160}(https?:\/\/|www\.|bit\.ly|click)/i],
+  ['fee_to_get', 55, /(won|winner|selected|prize|lottery|jackpot|lucky draw)[\s\S]{0,200}\b(pay|send|transfer|deposit)\b.{0,30}(rs\.?|₹|inr|\$)\s?\d/i],
+  ['fee_to_get', 55, /\b(pay|transfer|deposit|send)\b.{0,30}(rs\.?|₹|inr)\s?[\d,]+.{0,60}(refundable|training|kit|registration|security|tax|tds|gst|customs)/i],
+  ['fee_to_get', 55, /(intern|internship|offer letter|job|seat|joining)[\s\S]{0,160}(rs\.?|₹|inr)\s?[\d,]+.{0,40}(fee|deposit|charge)/i],
+  ['prize_click', 35, /(won|winner|selected for|lottery|jackpot|lucky draw)[\s\S]{0,200}(https?:\/\/|bit\.ly|click|claim|email)/i],
+  ['task_offer', 55, /(per|every)\s+(like|review|rating|task|video)[\s\S]{0,120}(https?:\/\/|wa\.me|t\.me|whatsapp|telegram|daily|guaranteed)/i],
+  ['authority_threat', 55, /(police|cyber (cell|wing)|cbi|customs|narcotics|courier|dhl|fedex)[\s\S]{0,180}(do not (disclose|disconnect|tell)|illegal (drugs|narcotics)|narcotics|fir has been)/i],
+  ['kyc_link', 55, /(electricity|power|gas)[\s\S]{0,60}(disconnect|cut)[\s\S]{0,120}(call|\d{10})/i],
+  ['fee_to_get', 55, /(new number|phone (is )?(broken|lost))[\s\S]{0,160}(send|pay|transfer)[\s\S]{0,20}(rs\.?|₹|inr|money)/i],
   ['fee_to_get', 55, /^(?![\s\S]*(do not|don't|never) pay)(?=[\s\S]*\bkyc\b)[\s\S]*\bpay\b.{0,20}(rs\.?|₹|inr)\s?\d/i],
   ['fee_to_get', 55, /(pay|send|deposit|invest)\b.{0,60}(rs\.?|₹)\s?[\d,]+.{0,100}(fee|charge|deposit|claim|release|prize|offer letter|confirm|withdraw)/i],
   ['task_offer', 55, /(telegram|whatsapp).{0,100}(task|daily|earn|payout|profit)|(task|earn|daily|work from home|part.?time).{0,140}(telegram|t\.me|@\w+)/i],
@@ -115,7 +126,7 @@ export function analyze(text, urls = []) {
   if (asksOtp && !negatedOtp) hits.push(['otp_pin', asksOtp[0].slice(0, 60), 40]);
 
   for (const [id, weight, re] of TEXT_RULES) {
-    const m = src.match(re);
+    const m = (id === 'collect_pin' ? src.replace(/\b(never|do not|don'?t)\s+share[^.!\n]*/gi, '') : src).match(re);
     if (m) hits.push([id, m[0].slice(0, 60), weight]);
   }
 
