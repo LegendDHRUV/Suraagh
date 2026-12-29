@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0E11">
+  <title>Suraagh · Beam</title>
+  <link rel="stylesheet" href="/css/app.css?v=20">
+  <meta name="application-name" content="Suraagh">
+  <meta name="apple-mobile-web-app-title" content="Suraagh">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <meta name="description" content="Check clues before you click, pay, install or share.">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Pillar 01 · Zero-Login AirDrop &amp; Screen Mirror</span>
+      <h1>Ghost<span class="grad-text">Beam</span></h1>
+      <p class="muted">Move links, notes, heavy files, or mirror your PC screen across devices in 5 seconds. End-to-end encrypted (ECDH + AES-256) with zero logins and automatic self-wipe.</p>
+    </div>
+
+    <div class="beam-layout">
+      <section class="card glow stack reveal" style="--d:.06s;">
+        <div class="row" style="justify-content:space-between;">
+          <span class="eyebrow">Send or Mirror</span>
+          <span id="send-conn-pill" class="pill pill-good hidden">SCREEN LINKED</span>
+        </div>
+        <h2>Beam to another screen</h2>
+
+        <div>
+          <label for="beam-pin-input">Enter 4-digit Room Code shown on receiving screen</label>
+          <div class="row" style="flex-wrap:nowrap;">
+            <input id="beam-pin-input" type="text" inputmode="numeric" pattern=" [0-9]*" maxlength="4" class="pin-input" placeholder="0000" autocomplete="off">
+            <button id="btn-beam-connect" type="button" class="btn btn-secondary" style="white-space:nowrap;">Connect</button>
+          </div>
+          <p id="beam-peer-label" class="muted" style="margin-top:6px;">Open Beam on your laptop, friend's PC, or print shop to see its 4-digit code.</p>
+        </div>
+
+        <div id="saved-devices-wrap" class="hidden">
+          <span class="muted" style="font-size:0.82rem;">Recent screens on this device:</span>
+          <div id="saved-devices-list" class="row" style="margin-top:6px;"></div>
+        </div>
+        <label id="beam-dropzone" class="dropzone" for="beam-file">
+          <span class="ico-bubble"><i data-icon="beam" style="display:inline-flex;"></i></span>
+          <strong>Drop any file, PDF, video, or press Ctrl+V</strong>
+          <span class="muted">Up to 450 KB via instant relay · 4-lane parallel P2P Wi-Fi tunnel for large files</span>
+          <span id="beam-file-name" class="dz-name"></span>
+          <input id="beam-file" type="file">
+        </label>
+
+        <div id="beam-smart-pill" class="notice hidden"></div>
+
+        <div>
+          <label for="beam-text">Or type / paste a link or note</label>
+          <textarea id="beam-text" style="min-height:96px;" placeholder="Paste any URL (tracking tags like ?utm_ &amp; ?igsh= are stripped automatically) or quick note..."></textarea>
+        </div>
+
+        <label class="row">
+          <input id="beam-print-safe" type="checkbox">
+          <span><strong>Print-Shop Safe Mode</strong> — Opens on receiving PC without saving to Downloads, with Print button &amp; auto-blur on idle</span>
+        </label>
+
+        <div id="send-progress-wrap" class="hidden stack" style="gap:6px;">
+          <div class="meter"><i id="send-progress-bar"></i></div>
+          <span id="send-progress-text" class="muted mono" style="font-size:0.8rem;">0%</span>
+        </div>
+
+        <div class="row">
+          <button id="btn-beam-send" type="button" class="btn">Beam Now</button>
+          <button id="btn-beam-mirror" type="button" class="btn btn-lime hidden"> <i data-icon="cast" style="display:inline-flex;"></i> Mirror Screen</button>
+        </div>
+
+        <div id="mobile-cast-box" class="notice stack hidden" style="gap:10px;">
+          <p><strong>Mobile Screen → PC:</strong> Connect your PC to your phone's <strong>Wi-Fi Hotspot</strong> (or same Wi-Fi) for maximum speed, then cast your screen recording directly into the PC player:</p>
+          <div class="row">
+            <label class="btn btn-lime btn-sm" style="margin:0;cursor:pointer;">
+              Cast Screen Recording to PC
+              <input id="mobile-screenrec-input" type="file" accept="video/*" style="display:none;">
+            </label>
+          </div>
+          <details>
+            <summary class="muted" style="font-size:0.84rem;font-weight:650;">Want real-time 60fps full-phone mirroring to Windows?</summary>
+            <p class="muted" style="font-size:0.84rem;margin-top:6px;">On your Windows PC, open <strong>Wireless Display</strong> (Settings → System → Projecting to this PC), then swipe down on your phone and tap <strong>Cast / Smart View / Screencast</strong>.</p>
+          </details>
+        </div>
+
+        <p id="beam-send-status" class="muted" style="margin:0;"></p>
+      </section>
+
+      <section class="card stack reveal recv-card" style="--d:.12s;">
+        <div class="row" style="justify-content:space-between;">
+          <span class="eyebrow">Receive on this screen</span>
+          <span id="recv-timer" class="mono muted" style="font-size:0.8rem;">10:00</span>
+        </div>
+        <h2>Your Screen Code</h2>
+        <p class="muted">Enter this code on your other device or copy the pair link to beam files or mirror a screen here.</p>
+
+        <div class="pin-stage">
+          <div id="recv-pin" class="pin-digits" aria-live="polite">····</div>
+          <div class="row" style="justify-content:center;">
+            <button id="btn-copy-pin-link" type="button" class="btn btn-secondary btn-sm">Copy Pair Link</button>
+            <button id="btn-new-pin" type="button" class="btn btn-secondary btn-sm">New Code</button>
+            <button id="btn-wipe-room" type="button" class="btn btn-danger btn-sm">Wipe Room</button>
+          </div>
+        </div>
+
+        <div id="recv-progress-wrap" class="hidden stack" style="gap:6px;">
+          <div class="meter"><i id="recv-progress-bar"></i></div>
+          <span id="recv-progress-text" class="muted mono" style="font-size:0.8rem;">Receiving P2P stream...</span>
+        </div>
+
+        <div id="mirror-stage" class="card flat stack hidden">
+          <div class="row" style="justify-content:space-between;">
+            <span id="mirror-mode-pill" class="pill pill-good">LIVE SCREEN MIRROR</span>
+            <div class="row">
+              <button id="btn-mirror-download" type="button" class="btn btn-lime btn-sm hidden">Download Video</button>
+              <button id="btn-mirror-unmute" type="button" class="btn btn-secondary btn-sm">Unmute</button>
+              <button id="btn-mirror-full" type="button" class="btn btn-secondary btn-sm">Full Screen</button>
+              <button id="btn-mirror-close" type="button" class="btn btn-danger btn-sm">End</button>
+            </div>
+          </div>
+          <p id="mirror-codec-note" class="notice notice-warn hidden" style="font-size:0.84rem;"></p>
+          <video id="mirror-video" playsinline controls preload="auto" style="width:100%;border-radius:12px;background:#000;max-height:420px;"></video>
+          <img id="mirror-fallback-img" class="hidden" alt="Live mirrored screen" style="width:100%;border-radius:12px;background:#000;max-height:420px;object-fit:contain;">
+        </div>
+
+        <div id="recv-inbox" class="card flat stack hidden">
+          <div class="row" style="justify-content:space-between;">
+            <span id="recv-kind-pill" class="pill pill-good">ENCRYPTED BEAM ARRIVED</span>
+            <button id="btn-recv-wipe" type="button" class="btn btn-danger btn-sm">Wipe Now</button>
+          </div>
+
+          <div id="recv-context-pill" class="notice hidden"></div>
+
+          <div id="recv-text-box" class="hidden stack" style="gap:8px;">
+            <textarea id="recv-text-out" readonly style="min-height:92px;"> </textarea>
+            <div class="row">
+              <button id="btn-recv-copy" type="button" class="btn btn-sm">Copy Text</button>
+              <a id="btn-recv-open" class="btn btn-lime btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer">Open Clean Link</a>
+            </div>
+          </div>
+
+          <div id="recv-file-box" class="hidden stack" style="gap:10px;">
+            <p id="recv-file-meta" style="font-weight:650;"></p>
+            <div id="printsafe-curtain" class="printsafe-wrap hidden">
+              <canvas id="printsafe-canvas"></canvas>
+              <iframe id="printsafe-frame" class="hidden" title="Print-Safe Document"></iframe>
+              <div id="printsafe-shield" class="printsafe-blur hidden">
+                <b>Screen Blurred for Privacy</b>
+                <span>Click anywhere to resume viewing</span>
+              </div>
+            </div>
+            <div class="row">
+              <button id="btn-recv-download" type="button" class="btn btn-lime btn-sm">Download File</button>
+              <button id="btn-recv-print" type="button" class="btn btn-sm hidden">Print Document</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="recv-status" class="muted" style="margin:0;">Initializing secure room...</p>
+      </section>
+    </div>
+
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/beam.js?v=19"></script>
+  <script src="/js/beam-watch.js"></script>
+</body>
+</html>

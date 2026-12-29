@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0E11">
+  <title>Suraagh · Golden Hour</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <meta name="application-name" content="Suraagh">
+  <meta name="apple-mobile-web-app-title" content="Suraagh">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <meta name="description" content="Check clues before you click, pay, install or share.">
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Suraagh: every trap leaves a trace"><meta property="og:description" content="Check messages, app files and payment requests before you pay."><meta property="og:url" content="https://app.suraagh.workers.dev/golden"><meta property="og:image" content="https://app.suraagh.workers.dev/icons/og-card.png"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap narrow stack"><h1>Golden Hour</h1><p class="muted">Lost money to a scam? Call <a href="tel:1930">1930</a> and your bank first. Then build your case here. Details and files stay on this device.</p>
+<div class="row"><button class="btn sos" id="start" type="button">I've been scammed</button><button class="btn btn-secondary" id="drill" type="button">Practice drill (students)</button></div>
+<section class="box stack"><p class="big" id="clock">60:00</p><p id="deadline" aria-live="polite">Enter the payment date to see your reporting deadline.</p></section>
+<section class="box stack"><h2>1. What happened</h2><label for="name">Your name</label><input id="name" type="text" ><label for="bank">Bank name</label><input id="bank" type="text" ><label for="amount">Amount lost (₹)</label><input id="amount" type="number" ><label for="when">Payment date and time</label><input id="when" type="datetime-local" ><label for="utr">Transaction ID / UTR</label><input id="utr" type="text" ><label for="story">How it happened, and the scam message</label><textarea id="story" rows="4"></textarea><div id="clues" class="row"></div></section>
+<section class="box stack"><h2>2. Evidence vault</h2><input id="files" type="file" multiple accept="image/*,application/pdf" aria-label="Add screenshots or statements"><ol id="vault"></ol></section>
+<section class="box stack"><h2>3. Ready-made words</h2><div id="drafts" class="stack"></div></section>
+<section class="box stack"><h2>4. Track recovery</h2><label for="ack">1930 / portal acknowledgement number</label><input id="ack" type="text" ><label for="ticket">Bank complaint number</label><input id="ticket" type="text" ></section>
+<section class="box stack"><h2>5. Seal and download</h2><p class="muted">Signs your case and records only its fingerprint with the time on our server.</p><button class="btn" id="seal" type="button">Sign and download case</button><p id="status" aria-live="polite"></p><button class="btn btn-secondary" id="wipe" type="button">Erase this case from device</button></section>
+<section class="box stack"><h2>Verify a case file</h2><input id="verify" type="file" accept=".json" aria-label="Choose a signed case file"><p id="result" aria-live="polite"></p></section></main>
+<footer id="site-footer"></footer>
+<script type="module" src="/js/golden.js"></script>
+</body>
+</html>

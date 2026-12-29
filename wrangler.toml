@@ -1,0 +1,27 @@
+name = "app"
+main = "src/index.js"
+compatibility_date = "2025-09-27"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "safekit-db"
+database_id = "86fa87a5-c437-4dfb-b9b2-00d9ae4822c6"
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+UPLOADS_ENABLED = "true"
+AI_ENABLED = "true"
+AI_DAILY_CALL_CAP = "150"
+LINKS_PER_VISITOR_PER_DAY = "50"
+MAX_CIPHERTEXT_CHARS = "1400000"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGd4dhW34_DKm9uN"

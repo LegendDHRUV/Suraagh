@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0E11">
+  <title>Suraagh · How It Works</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <meta name="application-name" content="Suraagh">
+  <meta name="apple-mobile-web-app-title" content="Suraagh">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <meta name="description" content="Check clues before you click, pay, install or share.">
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Suraagh: every trap leaves a trace"><meta property="og:description" content="Check messages, app files and payment requests before you pay."><meta property="og:url" content="https://app.suraagh.workers.dev/how-it-works"><meta property="og:image" content="https://app.suraagh.workers.dev/icons/og-card.png"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+    <div class="page-head reveal">
+      <span class="eyebrow">Architecture &amp; Trust</span>
+      <h1>How <span class="grad-text" data-app-name>Suraagh</span> Works</h1>
+      <p class="muted">Sensitive photo editing and scam checks run locally on your device before a single byte touches the network.</p>
+    </div>
+
+    <section class="card stack reveal prose" style="--d:.08s;">
+      <h2>1. Browser vs. Server Split</h2>
+      <p><strong>What stays in your browser:</strong> Raw ID photos, redaction coordinates, purpose watermarks, EXIF/GPS metadata scrubbing, regex scam checks, and password strength analysis never leave your device.</p>
+      <p><strong>What touches the server:</strong> Only when you explicitly click <em>Encrypt &amp; Generate Link</em> does your browser upload an already-encrypted binary blob (ciphertext) to Cloudflare Workers and D1 storage. If you only download the redacted image, zero network requests are made.</p>
+
+      <h2>2. AES-256-GCM + URL <code>#fragment</code> Encryption</h2>
+      <p>When you create an expiring link, your browser generates a random 256-bit key locally and encrypts your exported JPEG using <strong>AES-256-GCM</strong> before upload.</p>
+      <p>The decryption key is placed strictly inside the URL hash fragment (everything after <code>#</code>, such as <code>/v.html?id=abc#secretKey</code>). By web browser specification, the <code>#fragment</code> is never sent in HTTP requests to the server—meaning the server only stores unreadable ciphertext and cannot decrypt your document even if inspected.</p>
+
+      <h2>3. Step-by-Step Airplane Mode Proof</h2>
+      <p>You can verify offline local processing yourself in under 30 seconds:</p>
+      <ol>
+        <li>Open <a href="/shield.html">Mask</a> in your browser so the static page is loaded.</li>
+        <li>Turn on <strong>Airplane Mode</strong> or disconnect your Wi-Fi and mobile data completely.</li>
+        <li>Pick an ID photo, draw black redaction boxes over sensitive digits, and apply a diagonal purpose watermark.</li>
+        <li>Click <strong>Download Safe Image</strong>—your browser exports a clean, EXIF-stripped JPEG immediately with zero internet connection.</li>
+      </ol>
+      <div class="notice">
+        <strong>Result:</strong> Because redaction, watermarking, and EXIF stripping execute inside local HTML5 Canvas memory, offline mode works identically to online mode.
+      </div>
+    </section>
+  <section class="box stack" id="limits"><h2>What Suraagh cannot do</h2><ul><li>Confirm who owns the bank account or UPI ID behind a QR code. Check the name your payment app shows.</li><li>Prove a payment screenshot is real. Check your own bank or UPI history.</li><li>Catch every scam, or clear a message or app file as safe.</li><li>Delete a copy of your ID that someone has already saved.</li></ul></section>
+</main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/page.js" data-t="How It Works"></script>
+</body>
+</html>

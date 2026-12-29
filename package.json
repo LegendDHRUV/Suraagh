@@ -1,14 +1,14 @@
 {
-  "name": "safekit",
+  "name": "suraagh",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "db:local": "wrangler d1 migrations apply safekit-db --local",
-    "db:remote": "wrangler d1 migrations apply safekit-db --remote"
+    "test": "node --test tests/rules.test.js tests/crypto.test.js",
+    "benchmark": "node tests/benchmark.js",
+    "deploy": "wrangler d1 migrations apply safekit-db --remote && wrangler deploy"
   },
   "devDependencies": {
-    "wrangler": "^4.171.0"
+    "wrangler": "^4"
   }
 }

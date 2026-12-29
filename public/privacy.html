@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0E11">
+  <title>Suraagh · Privacy Policy</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <meta name="application-name" content="Suraagh">
+  <meta name="apple-mobile-web-app-title" content="Suraagh">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <meta name="description" content="Check clues before you click, pay, install or share.">
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Suraagh: every trap leaves a trace"><meta property="og:description" content="Check messages, app files and payment requests before you pay."><meta property="og:url" content="https://app.suraagh.workers.dev/privacy"><meta property="og:image" content="https://app.suraagh.workers.dev/icons/og-card.png"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+    <div class="page-head reveal">
+      <span class="eyebrow">Privacy First</span>
+      <h1>Privacy <span class="grad-text">Policy</span></h1>
+      <p class="muted">Minimal data collection by design—built so we cannot read your documents.</p>
+    </div>
+
+    <section class="card stack reveal prose" style="--d:.08s;">
+      <h2>1. What Stays in Your Browser</h2>
+      <p>All original ID photos, redaction edits, diagonal watermarks, stripped camera EXIF/GPS metadata, password checks, and encryption keys remain exclusively in your browser's local memory. Original images are never uploaded to our servers. </p>
+
+      <h2>2. What Is Stored on Our Servers</h2>
+      <p>We store only the minimum ephemeral data required to operate expiring links, scam explanations, and abuse prevention:</p>
+      <ul>
+        <li><strong>Encrypted Link Ciphertext (up to 24 hours):</strong> When you generate a secure share link, encrypted bytes and link settings (TTL, max view count, and a hashed management token) are stored in Cloudflare D1 and deleted automatically once expired, viewed to the limit, or manually revoked.</li>
+        <li><strong>Scrubbed Scam Explanation Cache (30 days):</strong> If you request an AI scam breakdown, personal identifiers (phone numbers, UPI IDs, URLs, account numbers) are redacted before caching anonymized pattern summaries for up to 30 days.</li>
+        <li><strong>Daily Hashed-IP Rate Counts:</strong> One-way daily salted hashes of IP addresses are counted temporarily to prevent automated spam and abuse, then rotated out automatically.</li>
+      </ul>
+
+      <h2>3. Zero Accounts, Cookies, or Ads</h2>
+      <p><span data-app-name>Suraagh</span> requires no user registration, sets no tracking cookies, runs zero third-party ad networks, and sells no personal or behavioral data. Theme preference (light or dark) is saved only in your browser's local storage.</p>
+
+      <h2>4. Third-Party Services</h2>
+      <ul>
+        <li><strong>Cloudflare (Workers, D1, Turnstile):</strong> Hosts the application, stores ephemeral encrypted blobs, and runs bot-protection checks on link creation.</li>
+        <li><strong>Have I Been Pwned (HIBP) Pwned Passwords Range API:</strong> When you check a password in Hygiene, your browser sends only the first 5 characters of its SHA-1 hash (k-anonymity prefix) to HIBP—never your full password or full hash.</li>
+      </ul>
+
+      <h2>5. Grievance &amp; Deletion Contact</h2>
+      <p>You can delete any active link immediately using your private Manage/Delete link. For privacy questions, grievance redressal, or manual deletion requests, contact <a data-contact-email>hellosuraagh@gmail.com</a>.</p>
+    </section>
+  <section class="card stack"><h2>Live Seal and visit counts</h2><p>If you tick Live Seal, the receiver name, purpose and code are stored on our server, and each check of the QR is logged with time and country. We also count page visits and tool use, with a daily scrambled visitor ID, country and device type, kept for 90 days. Message text and ID images are not part of these counts.</p><h2>Email alerts and Pause</h2><p>If you sign up, we store your email to send scam alerts. Write to hellosuraagh@gmail.com to have it deleted. A Pause request stores the text you type and the answer, readable by anyone with its link, and is removed after about a day. If you accept a Family Guard, your guardian can see new requests.</p><p>If you create an account, we store your email, a salted password hash and your Guard key. Pause requests include the pasted message with long numbers hidden.</p><p>If you turn on phone alerts, we store your browser’s notification address. The alert itself carries no message text.</p><h2>Golden Hour</h2><p>Your case details and evidence files stay in this browser. When you sign a case, only its fingerprint and the time are stored on our server.</p><h2>ID Trail</h2><p>The names, purposes, dates and receipt codes you record are stored only in this browser. They reach someone else only if you send a message, calendar file or backup yourself.</p></section>
+</main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/page.js" data-t="Privacy"></script>
+</body>
+</html>

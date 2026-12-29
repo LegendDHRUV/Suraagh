@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0E11">
+  <title>Suraagh</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <meta name="application-name" content="Suraagh">
+  <meta name="apple-mobile-web-app-title" content="Suraagh">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <meta name="description" content="Check clues before you click, pay, install or share.">
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Suraagh: every trap leaves a trace"><meta property="og:description" content="Check messages, app files and payment requests before you pay."><meta property="og:url" content="https://app.suraagh.workers.dev/"><meta property="og:image" content="https://app.suraagh.workers.dev/icons/og-card.png"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+<div class="console snap">
+<section><h1 id="scramble">Every trap leaves a trace.</h1>
+<p class="lede">Find it before you pay, click or share. Free tools. No account needed.</p>
+<div class="row2" style="margin-top:14px"><a class="btn btn-secondary mag" href="#tools">See all tools</a><a class="btn mag" href="/app">Install app</a><button class="btn btn-secondary hidden" type="button" id="install">Install app</button></div></section>
+<div class="scanner" id="scanner"><label for="msg">Paste a suspicious message</label>
+<textarea id="msg">Your KYC expires today. Pay Rs 10 at http://sbi-kyc-update.xyz or your account will be blocked.</textarea>
+<div class="row2 samples"><span>Try:</span><button type="button" data-s="Congratulations! You have won Rs 25 lakh in KBC lottery. Pay Rs 5,000 processing fee to claim.">Lottery</button><button type="button" data-s="Internship offer ready. Pay registration fee Rs 999 to confirm joining. Contact hr.company@gmail.com">Job offer</button><button type="button" data-s="Your OTP is 482910. Do not share it with anyone.">Bank OTP</button><button type="button" id="paste">Paste</button></div>
+<button class="btn" id="scan" type="button">Scan message</button>
+<div id="bar"></div><div id="out" aria-live="polite"><p class="muted">Checked on your device by pattern rules. It can miss scams.</p></div></div>
+</div>
+
+<a class="drop" href="/apk"><b>Got an app file (.apk) on WhatsApp?</b> Check it before you install →</a>
+<div class="acts"><a class="box act main" id="ask-big" href="/pause"><b>Ask before you pay</b><span>Someone you trust says Stop or Go.</span></a><a class="box act" href="/golden"><b>Money already gone?</b><span>Open Golden Hour.</span></a><a class="box act" href="/guard"><b>Protect your parents</b><span>Get phone alerts when they ask.</span></a></div>
+<section class="snap"><h2>Quick warm-up</h2><div class="box teaser"><small>Warm-up: scam or genuine?</small><p id="warm-text"></p><div class="row2" id="warm-row"><button class="btn" type="button" data-g="1">Scam</button><button class="btn btn-secondary" type="button" data-g="0">Genuine</button></div></div>
+</section>
+<section class="snap hero-seal"><div><h2>Live Seal: your ID copy, on a leash</h2><p class="lede">Every copy gets its own QR code. Anyone who scans it sees who it was meant for. You see when it was checked, and you can cancel it.</p><a class="btn mag" href="/shield">Seal an ID copy</a></div><ol class="box"><li>Mask your ID and name the receiver</li><li>Send that one copy</li><li>Watch checks in ID Trail</li><li>Cancel when the work is done</li></ol></section>
+
+<section class="snap showcase" id="tools"><h2>Stop it before it happens. Act fast if it does.</h2><p class="lede">This is Suraagh. Pick what you need right now.</p><div class="bento"><article class="box tool star"><span class="no">01</span><h3>X-Ray</h3><p class="tag-line">Before you pay or reply</p><p>Check a QR code, link or message and see which warning signs it carries.</p><ol><li>Add it</li><li>Read the signs</li><li>Confirm with the real company</li></ol><a class="btn mag" href="/xray">Open X-Ray</a></article><article class="box tool star"><span class="no">02</span><h3>Daily Case</h3><p class="tag-line">Train your eye</p><p>Three real-or-scam calls a day, with a streak and a rank.</p><ol><li>Read</li><li>Decide</li><li>Come back tomorrow</li></ol><a class="btn mag" href="/daily">Open Daily Case</a></article><article class="box tool "><span class="no">03</span><h3>Mask</h3><p class="tag-line">Before you send an ID</p><p>Black out numbers and stamp what the copy is for.</p><ol><li>Choose photo</li><li>Cover digits</li><li>Save</li></ol><a class="btn mag" href="/shield">Open Mask</a></article><article class="box tool "><span class="no">04</span><h3>ID Trail</h3><p class="tag-line">After you send an ID</p><p>See who has your ID copies and ask them to delete old ones.</p><ol><li>Mask and share</li><li>Track the code</li><li>Follow up</li></ol><a class="btn mag" href="/trail">Open ID Trail</a></article><article class="box tool "><span class="no">05</span><h3>Lock</h3><p class="tag-line">Before someone else does</p><p>Make passphrases and check for leaked passwords.</p><ol><li>Generate</li><li>Check</li><li>Replace</li></ol><a class="btn mag" href="/hygiene">Open Lock</a></article></div></section>
+
+<section class="story" id="story"><div class="pin"><h2>Follow the trail</h2>
+<p class="msg"><mark>Dear customer</mark>, your <mark>account will be blocked today</mark>. Update now at <mark>sbi-kyc-update.xyz</mark> and <mark>pay ₹10</mark>.</p>
+<ol class="clues"><li>No name. A real bank usually knows yours.</li><li>A threat with a deadline, so you don’t stop to check.</li><li>A lookalike address that is not the bank’s own.</li><li>A tiny payment that hands over your details.</li></ol></div></section>
+
+<section class="snap term" aria-label="Example check"><pre id="term"></pre></section>
+
+<section class="snap"><h2>How a scam gets you</h2><p class="lede">Most follow the same pattern: a scare, a deadline, then a link or payment.</p>
+<div class="grid"><article class="box"><h3>1. The scare</h3><p>“Your account will be blocked.” Often dressed up as a <button type="button" class="tip" data-tip="Know Your Customer: the identity check banks do.">KYC</button> problem.</p></article>
+<article class="box"><h3>2. The rush</h3><p>“Today only.” Hurry stops you from checking with anyone.</p></article>
+<article class="box"><h3>3. The grab</h3><p>A <button type="button" class="tip" data-tip="A fake page or message made to steal your details.">phishing</button> link, or a request for your <button type="button" class="tip" data-tip="One-time password. Nobody genuine needs you to read it out.">OTP</button> or <button type="button" class="tip" data-tip="You enter it to send money, never to receive it.">UPI PIN</button>.</p></article></div></section>
+
+<section class="snap panic"><h2>Already paid or shared an OTP?</h2><p class="lede">Act now. Speed gives the best chance of stopping the money.</p>
+<ol><li>Call <a href="tel:1930">1930</a>, India’s cyber crime helpline.</li><li>Call your bank and block the card or UPI.</li><li>Report at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> and keep screenshots.</li></ol></section>
+
+<section class="snap" id="flow"><h2>Inside a scan</h2><p class="lede">What happens when you press Scan on this page.</p>
+<div class="pct" aria-hidden="true">0%</div><p class="muted">Risk score of the message in the scanner above</p><div class="track"></div>
+<ol class="stages"><li><b>Read</b>Your text is taken in, on your device.</li><li><b>Pull links</b>Web addresses are picked out.</li><li><b>Match signs</b>Each is checked against known scam patterns.</li><li><b>Explain</b>You get a score and the reasons.</li></ol></section>
+
+<section class="snap" id="numbers"><h2>Your safety score card</h2><div class="receipt"><ul>
+<li><span>Safety tools</span><b>7</b></li><li><span>Practice messages</span><b>210</b></li><li><span>Your day streak</span><b id="my-streak">0</b></li><li><span>Your scans here</span><b id="my-scans">0</b></li></ul><p class="total">Free to use. No account needed.</p></div></section>
+
+<section class="snap"><h2>Your safety playbook</h2><p class="lede">What Suraagh does, and the smart move for everything else.</p><div class="grid two"><div class="box"><h3>Suraagh has your back</h3><ul class="yes"><li>Shows why a message looks risky</li><li>Works with no account</li><li>Masks ID digits on your device</li><li>Lets you track and cancel a sealed copy</li><li>Builds your instinct with daily cases</li></ul></div><div class="box"><h3>Your winning moves</h3><ul class="next"><li>Scam call? Hang up and ring the official number</li><li>New trick? No warning sign is not a safety proof, so verify first</li><li>Seal shows a check only when someone scans the QR</li><li>Cancelling marks a copy; it cannot erase the image</li><li>Money gone? Call 1930 at once</li></ul></div></div></section>
+
+<section class="snap"><h2>Before you trust us</h2><details name="faq"><summary>What does a score like 80 out of 100 mean?</summary><p>Each warning sign the scanner finds, such as a deadline threat or a lookalike web address, adds points, up to 100. It is a count of red flags, not the probability of fraud. Read the listed reasons, then confirm with the company through its own app or the number on your card.</p></details><details name="faq"><summary>It said no warning signs. Can I pay now?</summary><p>Not on that alone. The scanner only knows the patterns it has been given, and scammers keep changing their wording. If money, an OTP or a PIN is involved and you did not start the conversation, check with the company or person directly first.</p></details><details name="faq"><summary>Does my message leave my phone?</summary><p>The scanner on this page runs in your browser. The full X-Ray tool can ask our server for a plain-language explanation, so remove names and numbers you would not want sent. The privacy page has the details.</p></details><details name="faq"><summary>How is my password checked without sharing it?</summary><p>Lock turns the password into a fingerprint called a hash on your device and sends only its first five characters to the Have I Been Pwned service. The matching is finished on your device, so the password itself is not sent.</p></details><details name="faq"><summary>I shared an OTP by mistake. What now?</summary><p>Call 1930 and your bank at once, and ask the bank to block the card, account or UPI. Change the password of any account involved, keep screenshots and file a report at cybercrime.gov.in.</p></details><details name="faq"><summary>Do I need an account?</summary><p>No. You can check a message as a guest. An account only keeps your Family Guard inbox across phones. Your streak and scan count are saved in this browser only, which also means clearing browser data resets them.</p></details></section>
+
+<section class="snap credits"><h2>Warn your family group</h2><blockquote id="warning">Heads up: no bank or officer needs your OTP or UPI PIN. If a message rushes you to pay, stop and check it on Suraagh first.</blockquote><div class="row2 center"><button class="btn mag" type="button" id="copy">Copy warning</button><a class="btn btn-secondary mag" id="wa" rel="noopener" target="_blank" href="https://wa.me/">Send on WhatsApp</a></div></section>
+<section class="box stack"><h2>Get scam alerts by email</h2><label for="sub-email">Your email</label><input id="sub-email" type="email"><label class="consent"><input id="sub-ok" type="checkbox"><span><b>Yes, send me scam alerts</b><small>Suraagh may store my email and write to me about scam alerts.</small></span></label><button class="btn" id="sub-go" type="button">Sign me up</button><p id="sub-msg" aria-live="polite"></p><p><a href="/brochure.pdf">Read our brochure and join as a contributor</a></p></section>
+</main>
+<footer id="site-footer"></footer>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

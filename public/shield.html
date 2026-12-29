@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0E11">
+  <title>Suraagh · Protect</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+  <meta name="application-name" content="Suraagh">
+  <meta name="apple-mobile-web-app-title" content="Suraagh">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/favicon-16.png?v=2" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/boot.js"></script>
+  <meta name="description" content="Check clues before you click, pay, install or share.">
+<!--og--><meta property="og:type" content="website"><meta property="og:title" content="Suraagh: every trap leaves a trace"><meta property="og:description" content="Check messages, app files and payment requests before you pay."><meta property="og:url" content="https://app.suraagh.workers.dev/shield"><meta property="og:image" content="https://app.suraagh.workers.dev/icons/og-card.png"><meta name="twitter:card" content="summary_large_image"><!--/og-->
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap narrow">
+
+    <div class="page-head reveal">
+      <span class="eyebrow">Tool 01 · Runs in your browser</span>
+      <h1>ID <span class="grad-text">Shield</span></h1>
+      <p class="muted">Cover the digits, stamp the purpose, and share safely. Your photo never leaves this device unless you create an encrypted link.</p>
+    </div>
+
+    <ol class="steps reveal" id="steps" style="--d:.06s;" aria-label="Progress">
+      <li class="step"><i>1</i><span>Upload</span></li>
+      <li class="step"><i>2</i><span>Cover</span></li>
+      <li class="step"><i>3</i><span>Stamp</span></li>
+      <li class="step"><i>4</i><span>Share</span></li>
+    </ol>
+
+    <section class="card stack reveal" style="--d:.1s;">
+      <div class="notice">
+        <strong>Local processing:</strong> This image stays inside your browser. Exporting removes hidden EXIF/GPS camera metadata automatically.
+      </div>
+
+      <label class="dropzone" for="file-input">
+        <span class="ico-bubble"><i data-icon="upload" style="display:inline-flex;"></i></span>
+        <strong>Tap to pick your ID photo</strong>
+        <span class="muted">or drag and drop here · JPG, PNG, WEBP · max 15 MB</span>
+        <span class="dz-name"></span>
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+      </label>
+      <p id="file-error" class="err"></p>
+
+      <div id="editor-area" class="stack hidden">
+        <div class="row">
+          <button id="btn-undo" type="button" class="btn btn-secondary btn-sm">Undo</button>
+          <button id="btn-redo" type="button" class="btn btn-secondary btn-sm">Redo</button>
+          <button id="btn-clear" type="button" class="btn btn-secondary btn-sm">Clear Boxes</button>
+          <button id="btn-tip" type="button" class="btn btn-secondary btn-sm">Masking Tip</button>
+        </div>
+        <p id="mask-tip" class="notice hidden" style="margin:0;">
+          Tip: Drag across the first 8 digits of an ID or QR code with your finger or mouse to cover them with a solid black box. Keep only the last 4 digits visible if needed.
+        </p>
+
+        <div class="canvas-box">
+          <canvas id="id-canvas" aria-label="ID redaction canvas"></canvas>
+        </div>
+        <p id="box-status" class="muted" style="margin:0;">Drag on the image to draw solid black redaction boxes.</p>
+
+        <div class="card flat stack">
+          <div class="row"><span class="ico-bubble dark"><i data-icon="stamp" style="display:inline-flex;"></i></span><h2>Purpose watermark</h2></div>
+          <div>
+            <label for="wm-preset">Preset Purpose</label>
+            <select id="wm-preset">
+              <option value="For PG verification only">For PG verification only</option>
+              <option value="For job / internship verification only">For job / internship verification only</option>
+              <option value="For bank KYC only">For bank KYC only</option>
+              <option value="For hotel check-in only">For hotel check-in only</option>
+              <option value="custom">Custom text...</option>
+            </select>
+          </div>
+          <div id="wm-custom-wrap" class="hidden">
+            <label for="wm-custom">Custom Watermark Text</label>
+            <input id="wm-custom" type="text" maxlength="60" placeholder="e.g. For XYZ Hostel only">
+          </div>
+          <div>
+            <label for="wm-date">Date Tag</label>
+            <input id="wm-date" type="text" maxlength="20">
+          </div>
+          <div>
+            <label for="wm-opacity">Watermark Opacity (<span id="wm-opacity-val">28%</span>)</label>
+            <input id="wm-opacity" type="range" min="10" max="60" value="28">
+            <p id="wm-warn" class="err hidden" style="color:var(--warn);">Opacity below 15% may be hard to read on phone screens.</p>
+          </div>
+          <label class="row">
+            <input id="wm-toggle" type="checkbox" checked> <span>Enable diagonal watermark</span>
+          </label>
+        </div>
+
+        <div class="card flat stack">
+          <h2>ID Trail</h2>
+          <label class="row"><input id="trail-on" type="checkbox" checked> <span>Add a receipt code and save this share</span></label>
+          <label class="row"><input id="seal-on" type="checkbox" checked> <span><b>Live Seal</b>: add a QR code you can track and cancel. Saves the name and purpose on our server.</span></label>
+          <div><label for="trail-to">Who is it for?</label><input id="trail-to" type="text" maxlength="60" placeholder="e.g. Sharma PG, Rohini"></div>
+          <p id="trail-info" class="muted">Only the name, purpose, date and code are saved, on this device. <a href="/trail">Open ID Trail</a></p>
+        </div>
+
+        <div class="row">
+          <button id="btn-download" type="button" class="btn">Download Safe Image</button>
+          <button id="btn-share" type="button" class="btn btn-secondary hidden">Share Image</button>
+          <button id="btn-link-open" type="button" class="btn btn-lime">Create Expiring Link</button>
+        </div>
+        <p id="export-info" class="muted" style="margin:0;"></p>
+
+        <!-- Phase 4 Encrypted Link Drawer -->
+        <div id="link-panel" class="card flat glow stack hidden" style="position:relative;">
+          <div class="row"><span class="ico-bubble lime"><i data-icon="lock" style="display:inline-flex;"></i></span><h2>Encrypted self-destructing link</h2> </div>
+          <p class="muted" style="margin:0;">Encrypted inside your browser with AES-256-GCM. The server cannot read your image.</p>
+          <div class="grid-2">
+            <div>
+              <label for="link-ttl">Expires After</label>
+              <select id="link-ttl">
+                <option value="1h">1 Hour</option>
+                <option value="6h">6 Hours</option>
+                <option value="24h" selected>24 Hours</option>
+              </select>
+            </div>
+            <div>
+              <label for="link-views">Max Views</label>
+              <select id="link-views">
+                <option value="1" selected>1 View (Burn after reading)</option>
+                <option value="3">3 Views</option>
+                <option value="5">5 Views</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="link-pw">Optional Password (share separately by call/SMS) </label>
+            <input id="link-pw" type="password" placeholder="Leave blank for random-key link">
+          </div>
+          <div id="turnstile-box"></div>
+          <button id="btn-create-link" type="button" class="btn">Encrypt &amp; Generate Link</button>
+          <p id="link-error" class="err"></p>
+
+          <div id="link-result" class="stack hidden">
+            <div class="notice">
+              <strong>Share Link (send to recipient):</strong>
+              <input id="out-view-url" type="text" readonly style="margin-top:8px;">
+              <div class="row" style="margin-top:10px;">
+                <button id="btn-copy-view" type="button" class="btn btn-secondary btn-sm">Copy Link</button>
+                <a id="btn-wa-view" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Share on WhatsApp</a>
+              </div>
+            </div>
+            <div class="notice notice-warn">
+              <strong>Private Manage / Delete Link (save for yourself — never share):</strong>
+              <input id="out-manage-url" type="text" readonly style="margin-top:8px;">
+              <button id="btn-copy-manage" type="button" class="btn btn-secondary btn-sm" style="margin-top:10px;">Copy Delete Link</button>
+            </div>
+            <p id="out-expiry" class="muted" style="margin:0;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/vendor/qrcode.js"></script>
+  <script type="module" src="/js/shield.js"></script>
+</body>
+</html>

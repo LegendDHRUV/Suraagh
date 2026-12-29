@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /manage
+Disallow: /v$
+Disallow: /view
+Disallow: /api/
+Allow: /
+Sitemap: https://app.suraagh.workers.dev/sitemap.xml
