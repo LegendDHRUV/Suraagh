@@ -91,6 +91,7 @@ const TEXT_RULES = [
   ['digital_arrest', 55, /(aadhaar|pan|parcel|sim|mobile number|your name).{0,120}(arrest|warrant|money laundering|drug|illegal|police|fraud complaint)|digital arrest|arrest warrant/i],
   ['kyc_link', 55, /(kyc|pan|account|netbanking|wallet|card|sim|fastag|connection).{0,100}(block|suspend|expir|terminat|disconnect|blacklist|hold|not linked|pending).{0,140}(http|www\.|bit\.ly|call|pay|cvv|update|verify)/i],
   ['collect_pin', 55, /(upi pin|collect request|anydesk|scan qr|approve upi)/i],
+  ['fee_to_get', 55, /^(?![\s\S]*(do not|don't|never) pay)(?=[\s\S]*\bkyc\b)[\s\S]*\bpay\b.{0,20}(rs\.?|₹|inr)\s?\d/i],
   ['fee_to_get', 55, /(pay|send|deposit|invest)\b.{0,60}(rs\.?|₹)\s?[\d,]+.{0,100}(fee|charge|deposit|claim|release|prize|offer letter|confirm|withdraw)/i],
   ['task_offer', 55, /(telegram|whatsapp).{0,100}(task|daily|earn|payout|profit)|(task|earn|daily|work from home|part.?time).{0,140}(telegram|t\.me|@\w+)/i],
   ['pay_to_receive', 60, /(scan|enter\s*pin|approve|accept).{0,45}(to receive|get money|collect request|refund|credit)/i],

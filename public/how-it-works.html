@@ -33,7 +33,7 @@
     <section class="card stack reveal prose" style="--d:.08s;">
       <h2>1. Browser vs. Server Split</h2>
       <p><strong>What stays in your browser:</strong> Raw ID photos, redaction coordinates, purpose watermarks, EXIF/GPS metadata scrubbing, regex scam checks, and password strength analysis never leave your device.</p>
-      <p><strong>What touches the server:</strong> Only when you explicitly click <em>Encrypt &amp; Generate Link</em> does your browser upload an already-encrypted binary blob (ciphertext) to Cloudflare Workers and D1 storage. If you only download the redacted image, zero network requests are made.</p>
+      <p><strong>What touches the server:</strong> Downloading a masked image does not upload it. Other features do send data to our server: encrypted links (ciphertext only), Live Seal (receiver name and purpose), Pause and Family Guard requests, accounts and alerts, link and domain checks, optional AI explanations, Beam setup, and basic usage events.</p>
 
       <h2>2. AES-256-GCM + URL <code>#fragment</code> Encryption</h2>
       <p>When you create an expiring link, your browser generates a random 256-bit key locally and encrypts your exported JPEG using <strong>AES-256-GCM</strong> before upload.</p>
