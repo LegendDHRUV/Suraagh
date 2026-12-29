@@ -142,7 +142,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     try {
       const fresh = await fetch(e.request);
-      if (fresh && fresh.ok) {
+      if (fresh && fresh.status === 200 && !e.request.headers.has('range')) {
         const clean = await cleanResponse(fresh.clone());
         const cache = await caches.open(CACHE_VER);
         cache.put(e.request, clean).catch(() => {});
